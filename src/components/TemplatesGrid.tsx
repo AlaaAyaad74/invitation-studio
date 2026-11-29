@@ -3,6 +3,7 @@ import Reveal from "@/components/Reveal";
 import ShareButton from "@/components/ShareButton";
 import { getTemplates } from "@/data/templates";
 import { getLang } from "@/lib/i18n-server";
+import { isInviteTemplate } from "@/lib/invites/schema";
 import Link from "next/link";
 
 const COPY = {
@@ -13,6 +14,7 @@ const COPY = {
     alt: (title: string) => `${title} invitation template`,
     soon: "Coming soon",
     preview: "Preview & personalize",
+    create: "Fill in your details yourself",
   },
   ar: {
     kicker: "التصميمات",
@@ -21,6 +23,7 @@ const COPY = {
     alt: (title: string) => `تصميم دعوة ${title}`,
     soon: "قريبًا",
     preview: "اتفرج وخصّص",
+    create: "اكتب بياناتك بنفسك",
   },
 } as const;
 
@@ -84,6 +87,8 @@ export default async function TemplatesGrid() {
               </>
             );
 
+            const createId = template.comingSoon ? null : template.href?.replace("/templates/", "");
+
             return (
               <Reveal key={template.id} delayMs={index * 90}>
                 <article className="group relative h-full overflow-hidden bg-white shadow-[0_18px_40px_-28px_color-mix(in_srgb,var(--ink)_45%,transparent)]">
@@ -105,6 +110,15 @@ export default async function TemplatesGrid() {
                     />
                   ) : null}
                 </article>
+                {createId && isInviteTemplate(createId) ? (
+                  <Link
+                    href={`/create/${createId}`}
+                    className="mt-3 inline-flex items-center gap-1 text-sm text-ink underline decoration-gold/60 underline-offset-4 hover:decoration-gold"
+                  >
+                    {t.create}
+                    <span aria-hidden className="rtl:-scale-x-100">→</span>
+                  </Link>
+                ) : null}
               </Reveal>
             );
           })}

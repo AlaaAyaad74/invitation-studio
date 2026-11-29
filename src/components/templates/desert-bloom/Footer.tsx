@@ -1,4 +1,4 @@
-import StudioCredit from "@/components/templates/StudioCredit";
+import StudioCredit, { type GuestBranding } from "@/components/templates/StudioCredit";
 import InView from "./InView";
 
 // Fades and lifts in once the wrapper reports data-in="true".
@@ -10,10 +10,10 @@ const footer = [
   "motion-reduce:translate-none motion-reduce:opacity-100 motion-reduce:[transition:none]",
 ].join(" ");
 
-export default function Footer() {
+export default function Footer({ guest }: { guest?: GuestBranding }) {
   return (
     <InView className="bg-(--bg-alt)" offset="0px">
-      <StudioCredit className={footer} />
+      <StudioCredit className={footer} guest={guest} />
     </InView>
   );
 }

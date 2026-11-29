@@ -5,7 +5,7 @@ import Note from "@/components/templates/coastal-light/Note";
 import Reply from "@/components/templates/coastal-light/Reply";
 import Schedule from "@/components/templates/coastal-light/Schedule";
 import VideoCover from "@/components/templates/coastal-light/VideoCover";
-import StudioCredit from "@/components/templates/StudioCredit";
+import StudioCredit, { type GuestBranding } from "@/components/templates/StudioCredit";
 import type { CoastalLightInvitation } from "@/data/coastal-light";
 import styles from "./Invitation.module.css";
 
@@ -18,7 +18,14 @@ const root = [
 const credit =
   "px-6 pt-1 pb-9 text-center font-[family-name:var(--font-minimal-serif),Georgia,serif] text-[1.15rem] font-medium tracking-[0] normal-case text-(--mute)";
 
-export default function Invitation({ data }: { data: CoastalLightInvitation }) {
+export default function Invitation({
+  data,
+  guest,
+}: {
+  data: CoastalLightInvitation;
+  /** Only on a couple's live invitation. */
+  guest?: GuestBranding;
+}) {
   return (
     <div className={`${styles.revealScope} ${root}`}>
       {/* Remount per video so a language switch starts the new film fresh. */}
@@ -29,7 +36,7 @@ export default function Invitation({ data }: { data: CoastalLightInvitation }) {
         <Note data={data} />
         <Gallery data={data} />
         <Reply data={data} />
-        <StudioCredit className={credit} />
+        <StudioCredit className={credit} guest={guest} />
       </div>
       <MusicPlayer src={data.music} />
     </div>

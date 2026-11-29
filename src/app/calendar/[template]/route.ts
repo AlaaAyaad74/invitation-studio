@@ -1,5 +1,16 @@
 import { calendarEvents as events } from "@/data/calendar-events";
 import { androidCalendarUrl, toIcs, type CalendarEvent } from "@/lib/calendar";
+import { invitationEvent } from "@/lib/invites/build";
+import { buildFromRequest, getInviteBySlug } from "@/lib/invites/requests";
+
+/** Static events first, then invitations approved in /admin ("invite-<slug>"). */
+async function findEvent(id: string): Promise<CalendarEvent | undefined> {
+  if (events[id]) return events[id];
+  if (!id.startsWith("invite-")) return undefined;
+  const invite = await getInviteBySlug(id.slice("invite-".length));
+  if (!invite) return undefined;
+  return invitationEvent(buildFromRequest(invite), invite.form.occasion);
+}
 
 function escapeHtml(value: string) {
   return value
@@ -56,7 +67,7 @@ export async function GET(
   const { template: raw } = await context.params;
   // iOS Safari opens the Calendar sheet most reliably for URLs ending in .ics.
   const template = raw.replace(/\.ics$/i, "");
-  const event = events[template];
+  const event = await findEvent(template);
   if (!event) {
     return new Response("Calendar event not found", { status: 404 });
   }

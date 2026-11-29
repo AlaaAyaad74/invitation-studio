@@ -1,4 +1,5 @@
 import MusicPlayer from "@/components/templates/MusicPlayer";
+import type { GuestBranding } from "@/components/templates/StudioCredit";
 import type { DesertBloomInvitation } from "@/data/desert-bloom";
 import Countdown from "./Countdown";
 import Details from "./Details";
@@ -11,7 +12,14 @@ import Timeline from "./Timeline";
 import VideoCover from "./VideoCover";
 import Welcome from "./Welcome";
 
-export default function Invitation({ data }: { data: DesertBloomInvitation }) {
+export default function Invitation({
+  data,
+  guest,
+}: {
+  data: DesertBloomInvitation;
+  /** Only on a couple's live invitation. */
+  guest?: GuestBranding;
+}) {
   return (
     <div className="relative bg-(--bg) font-[family-name:var(--font-db-serif),Georgia,serif] text-(--text)">
       {/* Remount per video so a language switch starts the new film fresh. */}
@@ -30,7 +38,7 @@ export default function Invitation({ data }: { data: DesertBloomInvitation }) {
 
       <Rsvp data={data} />
 
-      <Footer />
+      <Footer guest={guest} />
 
       <Petals />
       <MusicPlayer src={data.music} />

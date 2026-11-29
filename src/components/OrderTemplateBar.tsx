@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LuArrowRight } from "react-icons/lu";
@@ -8,6 +9,12 @@ import { useLang } from "@/components/i18n/LangProvider";
 import OrderButton, { channelIcons } from "@/components/OrderButton";
 import { getTemplates, templates } from "@/data/templates";
 import { contactCopy, formatPrice, primaryContact } from "@/lib/contact";
+import { isInviteTemplate } from "@/lib/invites/schema";
+
+const CREATE = {
+  en: { label: "Create yours", hint: "Add your names, date and photos" },
+  ar: { label: "اعمل دعوتك", hint: "ضيف أساميكم والتاريخ والصور" },
+} as const;
 
 /**
  * Floating "Order" pill for the /templates/<slug> demos.
@@ -53,10 +60,12 @@ export default function OrderTemplateBar() {
   if (!template?.href) return null;
 
   const ChannelIcon = channelIcons[primaryContact.channel];
+  const createId = template.href.replace("/templates/", "");
+  const create = CREATE[lang];
 
   return (
     <>
-      <div aria-hidden className="h-[calc(4.5rem+env(safe-area-inset-bottom))] min-[720px]:hidden" />
+      <div aria-hidden className="h-[calc(7.25rem+env(safe-area-inset-bottom))] min-[720px]:hidden" />
       <div
         className={`fixed bottom-[max(1.15rem,env(safe-area-inset-bottom))] left-3 right-[4.4rem] z-[70] transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] min-[720px]:right-[calc(480px+2rem)] min-[720px]:bottom-8 min-[720px]:left-8 min-[720px]:mx-auto min-[720px]:max-w-sm ${
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[160%] opacity-0"
@@ -64,6 +73,16 @@ export default function OrderTemplateBar() {
         aria-hidden={!visible}
         inert={!visible}
       >
+        {isInviteTemplate(createId) ? (
+          <Link
+            href={`/create/${createId}`}
+            title={create.hint}
+            className="mb-2 inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/60 bg-white/95 px-4 text-[13px] font-medium text-ink shadow-[0_10px_24px_-14px_rgba(0,0,0,0.6)] backdrop-blur-md transition hover:bg-gold"
+          >
+            <span aria-hidden>✎</span>
+            {create.label}
+          </Link>
+        ) : null}
         {/* Same height as the music button beside it (48px). */}
         <div className="flex h-12 items-center gap-2.5 rounded-full border border-gold/50 bg-ink/90 p-1 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.6)] backdrop-blur-md">
           <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/60">
