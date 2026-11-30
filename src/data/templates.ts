@@ -61,6 +61,16 @@ export const templates: InvitationTemplate[] = [
     href: "/templates/desert-bloom",
   },
   {
+    id: "moonlit-gate",
+    title: "Moonlit Gate",
+    style: "Cinematic",
+    description:
+      "Garden gates open at night, a veil lifts, and guests release a lantern wish.",
+    image: "/moonlit-gate/moonlit-gate-card-image.webp",
+    comingSoon: false,
+    href: "/templates/moonlit-gate",
+  },
+  {
     id: "atelier-rose",
     title: "Atelier Rose",
     style: "Romantic",
@@ -157,6 +167,11 @@ const arabicTemplates: Record<
     style: "عصري",
     description: "ظرف دانتيل وختم شمع وورد بلون الخوخ؛ اكسروا الختم وتبدأ الحكاية.",
     image: "/desert-bloom/desert-bloom-card-image-ar.webp",
+  },
+  "moonlit-gate": {
+    title: "بوابة القمر",
+    style: "سينمائي",
+    description: "بوابة جنينة بتتفتح بالليل، طرحة بتترفع، وضيوفكم يطلقوا فانوس بأمنية.",
   },
   "atelier-rose": {
     title: "لمسة روز",

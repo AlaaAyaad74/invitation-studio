@@ -1,0 +1,86 @@
+.frame {
+  position: relative;
+  min-height: 100svh;
+  background: var(--mg-night);
+}
+
+.cover {
+  display: none;
+}
+
+.coverImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.coverShade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 50% 45%, transparent 0%, rgba(14, 23, 42, 0.55) 100%),
+    linear-gradient(180deg, rgba(14, 23, 42, 0.15) 0%, rgba(14, 23, 42, 0.75) 100%);
+}
+
+.coverText {
+  position: absolute;
+  inset: auto 0 9%;
+  text-align: center;
+}
+
+.coverNames {
+  margin: 0;
+  color: var(--mg-gold-soft);
+  font-family: var(--font-mg-script), cursive;
+  font-size: clamp(3.4rem, 6vw, 5.6rem);
+  line-height: 1.1;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.coverNames span {
+  font-size: 0.6em;
+}
+
+.coverCaption {
+  margin: 0.8rem 0 0;
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-width: 280px;
+  max-width: 480px;
+  min-height: 100svh;
+  margin-inline: auto;
+  overflow-x: hidden;
+  background: var(--mg-night);
+}
+
+@media (min-width: 720px) {
+  .cover {
+    display: block;
+    position: fixed;
+    inset: 0 480px 0 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .stage {
+    margin-right: 0;
+    margin-left: auto;
+    width: 480px;
+    max-width: none;
+    box-shadow:
+      -1px 0 0 var(--mg-line),
+      -32px 0 80px -24px rgba(0, 0, 0, 0.7);
+  }
+}
