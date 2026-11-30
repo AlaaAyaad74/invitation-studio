@@ -270,8 +270,18 @@ export default function ScratchReveal({ data }: { data: DesertBloomInvitation })
       size = "";
       draw();
     };
-    // Wait for the script font so the foil text is not drawn in a fallback.
-    document.fonts?.ready.then(redrawFonts);
+    // Wait for the fonts so the foil text is not drawn in a fallback.
+    // `fonts.ready` alone is not enough: a font used only on a canvas is
+    // never requested, so ask for each one (Latin and Arabic letters).
+    const style = getComputedStyle(canvas);
+    const families = ["--font-db-script", "--font-db-sans"]
+      .map((name) => style.getPropertyValue(name).trim())
+      .filter(Boolean);
+    if (document.fonts) {
+      Promise.all(families.map((family) => document.fonts.load(`16px ${family}`, "Aaأب")))
+        .catch(() => {})
+        .then(redrawFonts);
+    }
     draw();
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);

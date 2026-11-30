@@ -10,6 +10,11 @@ import { offer } from "@/lib/contact";
 
 /** When this visitor's countdown ends (ms since epoch), kept across visits. */
 const ENDS_AT_KEY = "offer-ends-at-v2";
+/**
+ * Set once the modal has shown in this browser session (the tab). Kept in
+ * sessionStorage, so full page loads, reloads and back/forward all skip it.
+ */
+const SEEN_KEY = "offer-modal-seen";
 
 const COPY = {
   en: {
@@ -49,13 +54,15 @@ function writeStorage(storage: Storage, key: string, value: string) {
 /**
  * Sale announcement shown when a visitor opens the site, with a 3-day 12-hour
  * countdown. The countdown starts on the visitor's first visit and restarts
- * once it runs out. It shows on every page load; closing it hides it until
- * the next load.
+ * once it runs out. It shows only the first time the visitor opens the site in
+ * a session, never again on navigation or reload in that tab.
  */
 export default function OfferModal() {
   const [endsAt, setEndsAt] = useState<number | null>(null);
 
   useEffect(() => {
+    if (readStorage(sessionStorage, SEEN_KEY)) return;
+    writeStorage(sessionStorage, SEEN_KEY, "1");
     let end = Number(readStorage(localStorage, ENDS_AT_KEY));
     if (!end || end <= Date.now()) {
       end = Date.now() + offer.durationMs;

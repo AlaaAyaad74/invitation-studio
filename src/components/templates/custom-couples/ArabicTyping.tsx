@@ -73,7 +73,8 @@ export default function ArabicTyping({
   fontWeight = 400,
   wordSpacing = "0.22em",
   color = "#fffaf3",
-  fontFamily = "var(--font-amiri), 'Times New Roman', serif",
+  // Amiri, loaded by the Heritage Script fonts that wrap the custom pages.
+  fontFamily = "var(--font-heritage-ar-naskh), 'Times New Roman', serif",
   active = true,
   onComplete,
 }: ArabicTypingProps) {
