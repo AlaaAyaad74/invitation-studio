@@ -149,6 +149,7 @@ export default function MoonReveal({
             src={data.portrait.src}
             alt={data.portrait.alt}
             className={styles.photo}
+            style={data.portrait.focus ? { objectPosition: data.portrait.focus } : undefined}
             fetchPriority="high"
             draggable={false}
           />
