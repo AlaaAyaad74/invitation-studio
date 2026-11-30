@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { getServices } from "@/data/templates";
-import { contactCopy, contactLinkProps, formatPrice } from "@/lib/contact";
+import PriceTag from "@/components/PriceTag";
+import { contactCopy, contactLinkProps } from "@/lib/contact";
 import { getLang } from "@/lib/i18n-server";
 
 const COPY = {
@@ -56,8 +57,8 @@ export default async function Services() {
               </p>
               <p className="mt-4 text-sm text-ink-muted">
                 {contactCopy[lang].customFrom}{" "}
-                <span className="font-display text-xl text-ink [font-variant-numeric:lining-nums]">
-                  {formatPrice("custom", lang)}
+                <span className="[font-variant-numeric:lining-nums]">
+                  <PriceTag item="custom" lang={lang} className="font-display text-xl text-ink" />
                 </span>
               </p>
               <a
