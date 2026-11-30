@@ -7,7 +7,8 @@ import { LuArrowRight } from "react-icons/lu";
 import { useLang } from "@/components/i18n/LangProvider";
 import OrderButton, { channelIcons } from "@/components/OrderButton";
 import { getTemplates, templates } from "@/data/templates";
-import { contactCopy, formatPrice, primaryContact } from "@/lib/contact";
+import PriceTag from "@/components/PriceTag";
+import { contactCopy, primaryContact } from "@/lib/contact";
 
 /**
  * Floating "Order" pill for the /templates/<slug> demos.
@@ -83,7 +84,7 @@ export default function OrderTemplateBar() {
             <p className="mt-0.5 text-[10px] tracking-[0.14em] whitespace-nowrap text-white/60 uppercase">
               {copy.price}{" "}
               <span className="text-gold [font-variant-numeric:lining-nums]">
-                {formatPrice("template", lang)}
+                <PriceTag item="template" lang={lang} wasClassName="text-white/80" />
               </span>
             </p>
           </div>

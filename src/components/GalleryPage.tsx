@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import OfferModal from "@/components/OfferModal";
 import Reveal from "@/components/Reveal";
 import { contactLinkProps, ctaLabels } from "@/lib/contact";
 
@@ -74,6 +75,7 @@ export default function GalleryPage({
         </section>
       </main>
       <Footer />
+      <OfferModal />
     </>
   );
 }
