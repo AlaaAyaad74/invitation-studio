@@ -1,0 +1,24 @@
+/* Moonlit Gate palette. --gold / --ink / --white also style the shared
+   MusicPlayer button. */
+.theme {
+  --mg-night: #0e172a;
+  --mg-night-2: #121d35;
+  --mg-gold: #d8b46e;
+  --mg-gold-soft: #ecd7a8;
+  --mg-ivory: #f4ecdb;
+  --mg-muted: rgba(244, 236, 219, 0.62);
+  --mg-line: rgba(216, 180, 110, 0.32);
+
+  --gold: var(--mg-gold);
+  --ink: var(--mg-night);
+  --white: #f6f0e6;
+
+  background: var(--mg-night);
+  color: var(--mg-ivory);
+}
+
+/* The order bar's spacer sits outside this wrapper: keep it night blue. */
+:global(html):has(.theme),
+:global(body):has(.theme) {
+  background: #0e172a;
+}

@@ -1,0 +1,179 @@
+/* Fixed over the invitation column (full width on phones). */
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 120;
+  display: flex;
+  width: min(100%, 480px);
+  flex-direction: column;
+  overflow: hidden;
+  background: #0a1122;
+  transform: translateX(-50%);
+  transition: opacity 1.1s ease;
+}
+
+@media (min-width: 720px) {
+  .overlay {
+    right: 0;
+    left: auto;
+    width: 480px;
+    transform: none;
+  }
+}
+
+.overlay[data-phase="leaving"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The clip fills the whole screen; tall phones trim a little off the sides. */
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
+/* Darkens the steps behind the text and button until the gates open. */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 32%;
+  background: linear-gradient(0deg, rgba(6, 6, 6, 0.75) 0%, rgba(6, 6, 6, 0.35) 50%, transparent 100%);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.overlay[data-phase="opening"] .frame::after,
+.overlay[data-phase="leaving"] .frame::after {
+  opacity: 0;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.invited {
+  position: absolute;
+  z-index: 3;
+  /* Just above the "Tap to open" button, clear of the moon. */
+  bottom: max(7.6rem, calc(env(safe-area-inset-bottom) + 6.2rem));
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.48em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  animation: rise 1.4s ease 0.3s both;
+  transition: opacity 0.6s ease;
+}
+
+.invited:lang(ar) {
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+.tapArea {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 max(3.4rem, calc(env(safe-area-inset-bottom) + 2rem));
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tapArea:disabled {
+  cursor: default;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.95rem 2.2rem;
+  border: 1px solid rgba(216, 180, 110, 0.45);
+  border-radius: 999px;
+  background: rgba(14, 23, 42, 0.88);
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+  animation:
+    rise 1.4s ease 0.6s both,
+    breathe 2.6s ease-in-out 2s infinite;
+}
+
+.pill:lang(ar) {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.tapArea:focus-visible .pill {
+  outline: 1px solid var(--mg-gold);
+  outline-offset: 4px;
+}
+
+.overlay[data-phase="opening"] .pill,
+.overlay[data-phase="opening"] .invited,
+.overlay[data-phase="leaving"] .pill,
+.overlay[data-phase="leaving"] .invited {
+  opacity: 0;
+  animation: none;
+}
+
+/* Warm bloom that swallows the frame as the gates finish opening. */
+.glow {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: radial-gradient(60% 45% at 50% 50%, rgba(255, 214, 140, 0.85), rgba(14, 23, 42, 0) 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.1s ease;
+}
+
+.overlay[data-phase="leaving"] .glow {
+  opacity: 0.6;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    box-shadow:
+      0 10px 30px -10px rgba(0, 0, 0, 0.8),
+      0 0 0 6px rgba(216, 180, 110, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .invited {
+    animation: none;
+  }
+}
+

@@ -1,0 +1,59 @@
+.layer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 40;
+  width: min(100%, 480px);
+  overflow: hidden;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (min-width: 720px) {
+  .layer {
+    right: 0;
+    left: auto;
+    width: 480px;
+    transform: none;
+  }
+}
+
+.fall {
+  position: absolute;
+  top: -4%;
+  left: var(--x);
+  animation: fall var(--dur) linear var(--delay) infinite;
+}
+
+.petal {
+  display: block;
+  border-radius: 80% 10% 75% 25%;
+  background: linear-gradient(140deg, #fffaf0, #e9dcc4);
+  opacity: 0.55;
+  animation: sway calc(var(--dur) / 3) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway) * -0.5)) rotate(-25deg) rotateX(0deg);
+  }
+  to {
+    transform: translateX(calc(var(--sway) * 0.5)) rotate(140deg) rotateX(55deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    display: none;
+  }
+}
