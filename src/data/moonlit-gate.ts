@@ -21,8 +21,8 @@ export type MoonlitGateInvitation = {
     address: string;
     mapUrl: string;
   };
-  /** Sketch-style portrait shown under the veil (transparent background). */
-  portrait: { src: string; alt: string };
+  /** Couple photo in the round moon frame; `focus` is its CSS object-position. */
+  portrait: { src: string; alt: string; focus?: string };
   intro: {
     video: string;
     poster: string;
@@ -41,7 +41,7 @@ const shared = {
     video: "/moonlit-gate/moonlit-gate-intro.mp4",
     poster: "/moonlit-gate/moonlit-gate-poster.webp",
   },
-  portrait: "/moonlit-gate/couple-sketch.webp",
+  portrait: "/heritage-script/couple/5.webp",
   music: "/voices/elegant-voice.mp3",
   gallery: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `/heritage-script/couple/${n}.webp`),
 };
@@ -64,7 +64,8 @@ export const moonlitGateInvitation: MoonlitGateInvitation = {
   },
   portrait: {
     src: shared.portrait,
-    alt: "A pencil sketch of Youssef and Laila beneath a rose arch",
+    alt: "Laila rests against Youssef in a close portrait",
+    focus: "45% 35%",
   },
   intro: shared.intro,
   programme: [
@@ -95,7 +96,8 @@ export const moonlitGateInvitationAr: MoonlitGateInvitation = {
   },
   portrait: {
     src: shared.portrait,
-    alt: "رسمة بالقلم ليوسف وليلى تحت قوس ورد",
+    alt: "ليلى مستندة على يوسف في صورة قريبة",
+    focus: "45% 35%",
   },
   intro: shared.intro,
   programme: [
