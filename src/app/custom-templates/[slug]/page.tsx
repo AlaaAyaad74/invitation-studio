@@ -1,3 +1,5 @@
+import FloralToileInvitation from "@/components/templates/floral-toile/Invitation";
+import toileStyles from "@/components/templates/floral-toile/FloralToile.module.css";
 import Invitation from "@/components/templates/heritage-script/Invitation";
 import {
   customCouples,
@@ -26,6 +28,22 @@ const OCCASION = {
   },
 } as const;
 
+/** Floral Toile wording for engagements (its own copy is for a wedding). */
+const TOILE_ENGAGEMENT = {
+  en: {
+    ceremony: "Engagement info",
+    reception: "Party info",
+    takesPlace: "The engagement will take place at:",
+    venueHeading: "Engagement venue",
+  },
+  ar: {
+    ceremony: "تفاصيل الخطوبة",
+    reception: "تفاصيل الحفل",
+    takesPlace: "الخطوبة هتكون في:",
+    venueHeading: "مكان الخطوبة",
+  },
+} as const;
+
 export function generateStaticParams() {
   return customCouples.map((customCouple) => ({ slug: customCouple.slug }));
 }
@@ -46,10 +64,47 @@ export async function generateMetadata({
   };
 }
 
-export default async function CustomCoupleInvitationPage({ params }: PageProps) {
+export default async function CustomCoupleInvitationPage({
+  params,
+}: PageProps) {
   const { slug } = await params;
   const couple = getCouple(slug);
   if (!couple) notFound();
+
+  if (couple.template === "floral-toile") {
+    const data = couple.invitation;
+    return (
+      <div className={toileStyles.frame}>
+        <aside className={toileStyles.cover} aria-hidden="true">
+          <div className={toileStyles.coverArch}>
+            <p className={toileStyles.coverKicker}>
+              {data.lang === "ar" ? "احفظ الميعاد" : "Save the date"}
+            </p>
+            <p className={toileStyles.coverNames}>
+              <span>{data.couple.first}</span>
+              <span className={toileStyles.coverAmp}>&amp;</span>
+              <span>{data.couple.second}</span>
+            </p>
+            <p className={toileStyles.coverDate}>
+              {data.dateLabel.day} {data.dateLabel.month} {data.dateLabel.year}
+            </p>
+          </div>
+        </aside>
+        <main className={toileStyles.stage}>
+          <FloralToileInvitation
+            data={data}
+            copy={
+              couple.occasion === "engagement"
+                ? TOILE_ENGAGEMENT[data.lang]
+                : undefined
+            }
+            guest={{ campaign: couple.slug, hidden: couple.hideBranding }}
+            calendarUrl={getCalendarUrl(couple)}
+          />
+        </main>
+      </div>
+    );
+  }
 
   const data = couple.invitation;
   const { first, second } = data.couple;
