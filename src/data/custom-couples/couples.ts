@@ -115,6 +115,8 @@ export const customCouples: readonly CustomCouple[] = [
           "Pyramids Park Resort Hotel, Cairo - Alexandria Desert Rd, Kerdasa, Giza",
       },
       music: "/voices/youssef-aliaa-voice.mp3",
+      // Wishes go to this WhatsApp (010 9447 5448, Egypt).
+      guestbook: { whatsapp: "201094475448" },
       gallery: [
         {
           src: "/couples/youssef&aliaa/5.webp",
