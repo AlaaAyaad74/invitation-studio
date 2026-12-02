@@ -45,6 +45,12 @@ export type FloralToileInvitation = {
   music?: string;
   /** WhatsApp number (international, digits only) for "Confirm attendance". */
   rsvp?: { whatsapp: string; message?: string };
+  /**
+   * Guestbook: guests write a wish that opens in WhatsApp, ready to send.
+   * `whatsapp` is the number (international, digits only); leave it empty
+   * to let the guest pick the chat in WhatsApp.
+   */
+  guestbook?: { whatsapp: string };
   gallery: readonly GalleryPhoto[];
 };
 

@@ -764,6 +764,104 @@
   background: var(--toile-red-deep);
 }
 
+/* ---------- Guestbook ---------- */
+
+.guestbook {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.guestbook .heading {
+  margin-bottom: 0;
+}
+
+.guestbookIntro {
+  max-width: 17rem;
+  margin: 0 0 0.4rem;
+  color: var(--toile-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: start;
+}
+
+.fieldLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fieldLabel:lang(ar) {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid rgba(163, 36, 59, 0.35);
+  border-radius: 10px;
+  background: #fffaf3;
+  color: #5a1622;
+  font: inherit;
+  font-size: 1rem;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.input::placeholder {
+  color: rgba(163, 36, 59, 0.4);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--toile-red);
+  box-shadow: 0 0 0 3px rgba(163, 36, 59, 0.15);
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--toile-muted);
+  font-size: 0.75rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pillIcon {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
 /* ---------- Location ---------- */
 
 .location {

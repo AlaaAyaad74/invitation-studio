@@ -31,6 +31,12 @@ type MusicPlayerProps = {
    * dancing bars while playing and a music note while paused.
    */
   look?: "default" | "equalizer";
+  /**
+   * Window event that starts the music (e.g. an "Open" button dispatching
+   * it from its click). When set, nothing else starts it: no autoplay, no
+   * first tap or scroll. Dispatch it inside the tap so phones allow sound.
+   */
+  startEvent?: string;
   label?: string;
   /** The invitation's own language, when it can differ from the site's. */
   lang?: Lang;
@@ -55,6 +61,7 @@ export default function MusicPlayer({
   label,
   lang,
   look = "default",
+  startEvent,
 }: MusicPlayerProps) {
   const siteLang = useLang();
   const ar = (lang ?? siteLang) === "ar";
@@ -64,9 +71,39 @@ export default function MusicPlayer({
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
 
+  // Started by an explicit event only (e.g. the invitation's Open button).
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !startEvent) return;
+
+    let ignore = false;
+    const onPlaying = () => {
+      if (!ignore) setPlaying(true);
+    };
+    const onPause = () => {
+      if (!ignore) setPlaying(false);
+    };
+    const start = () => {
+      if (ignore || userPaused.current || !audio.paused) return;
+      audio.play().catch(() => {
+        if (!ignore) setPlaying(false);
+      });
+    };
+
+    audio.addEventListener("playing", onPlaying);
+    audio.addEventListener("pause", onPause);
+    window.addEventListener(startEvent, start);
+    return () => {
+      ignore = true;
+      audio.removeEventListener("playing", onPlaying);
+      audio.removeEventListener("pause", onPause);
+      window.removeEventListener(startEvent, start);
+    };
+  }, [src, startEvent]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || startEvent) return;
 
     let ignore = false;
     let started = false;
@@ -206,7 +243,7 @@ export default function MusicPlayer({
         }
       }
     };
-  }, [src]);
+  }, [src, startEvent]);
 
   function toggle() {
     const audio = audioRef.current;

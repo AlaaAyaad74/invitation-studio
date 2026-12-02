@@ -91,7 +91,6 @@ export const customCouples: readonly CustomCouple[] = [
       lang: "en",
       calendarId: "youssef-aliaa",
       couple: { first: "Youssef", second: "Aliaa" },
-      fullNames: { first: "Youssef Essam", second: "Aliaa Yasser" },
       // Groom's father, then the bride's (as in the couple's reference video).
       parents: {
         first: { title: "Dr.", name: "Essam Abdelaziz" },
@@ -115,7 +114,7 @@ export const customCouples: readonly CustomCouple[] = [
         mapQuery:
           "Pyramids Park Resort Hotel, Cairo - Alexandria Desert Rd, Kerdasa, Giza",
       },
-      // TODO: add the couple's song (/voices/youssef-aliaa-voice.mp3).
+      music: "/voices/youssef-aliaa-voice.mp3",
       gallery: [
         {
           src: "/couples/youssef&aliaa/5.webp",
