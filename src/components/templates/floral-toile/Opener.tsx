@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Blossom, { seeded } from "./Blossom";
+import { OPEN_EVENT } from "./events";
 import FallingBlossoms from "./FallingBlossoms";
 import styles from "./FloralToile.module.css";
 
@@ -16,7 +11,6 @@ type OpenerProps = {
   date: string;
   invites: string;
   openLabel: string;
-  children: ReactNode;
 };
 
 const random = seeded(31);
@@ -46,7 +40,6 @@ export default function Opener({
   date,
   invites,
   openLabel,
-  children,
 }: OpenerProps) {
   // idle -> pop (heart bursts, divider flower blooms) -> leave (card lifts
   // away, wallpaper fades), as on the reference invitation.
@@ -55,6 +48,14 @@ export default function Opener({
   const [gone, setGone] = useState(false);
   const flowerRef = useRef<HTMLSpanElement>(null);
   const [burst, setBurst] = useState<{ x: number; y: number } | null>(null);
+
+  // Reveal the page (starts its entrance animations) without re-rendering it.
+  useEffect(() => {
+    if (!open) return;
+    document
+      .querySelector("[data-toile-content]")
+      ?.setAttribute("data-open", "true");
+  }, [open]);
 
   // No scrolling behind the cover.
   useEffect(() => {
@@ -126,6 +127,8 @@ export default function Opener({
               className={styles.openerButton}
               onClick={() => {
                 if (phase !== "idle") return;
+                // Inside the tap, so phones let the music start.
+                window.dispatchEvent(new Event(OPEN_EVENT));
                 setPhase("pop");
                 window.scrollTo({ top: 0 });
               }}
@@ -162,10 +165,6 @@ export default function Opener({
           ))}
         </div>
       ) : null}
-
-      <div className={styles.content} data-open={open}>
-        {children}
-      </div>
     </>
   );
 }

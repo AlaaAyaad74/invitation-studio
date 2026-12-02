@@ -12,8 +12,10 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import Carousel from "./Carousel";
 import CountdownLine from "./CountdownLine";
 import FallingBlossoms from "./FallingBlossoms";
+import Guestbook from "./Guestbook";
 import Location from "./Location";
 import MonthCalendar from "./MonthCalendar";
+import { OPEN_EVENT } from "./events";
 import Opener from "./Opener";
 import styles from "./FloralToile.module.css";
 
@@ -78,181 +80,208 @@ export default function Invitation({
     : `${dateLabel.month} ${dateLabel.day}, ${dateLabel.year}`;
 
   return (
-    <Opener
-      names={couple}
-      date={shortDate}
-      invites={t.invites}
-      openLabel={t.open}
-    >
-      <div className={styles.root}>
-        {/* Arch + ceremony: one section on one wallpaper. */}
-        <section
-          className={`${styles.wallpaper} ${styles.opening}`}
-          aria-label={t.saveTheDate}
-        >
-          {/* Flowers fall through this section and stop at its bottom line. */}
-          <FallingBlossoms pace={1.8} />
-          <div className={styles.hero}>
-            <div className={styles.arch}>
-              <p
-                className={`${styles.kicker} ${styles.rise}`}
-                style={{ animationDelay: "250ms" }}
-              >
-                {t.saveTheDate}
-              </p>
-              <h1 className={styles.archNames}>
-                <span
-                  className={styles.rise}
-                  style={{ animationDelay: "450ms" }}
+    <>
+      {/* The cover card sits beside the page, not around it: opening it
+          only flips the page's data-open, so the page never re-renders. */}
+      <Opener
+        names={couple}
+        date={shortDate}
+        invites={t.invites}
+        openLabel={t.open}
+      />
+      <div className={styles.content} data-open="false" data-toile-content="">
+        <div className={styles.root}>
+          {/* Arch + ceremony: one section on one wallpaper. */}
+          <section
+            className={`${styles.wallpaper} ${styles.opening}`}
+            aria-label={t.saveTheDate}
+          >
+            {/* Flowers fall through this section and stop at its bottom line. */}
+            <FallingBlossoms pace={1.8} />
+            <div className={styles.hero}>
+              <div className={styles.arch}>
+                <p
+                  className={`${styles.kicker} ${styles.rise}`}
+                  style={{ animationDelay: "250ms" }}
                 >
-                  {couple.first}
-                </span>
-                <span
-                  className={`${styles.amp} ${styles.rise}`}
-                  style={{ animationDelay: "650ms" }}
-                >
-                  &amp;
-                </span>
-                <span
-                  className={styles.rise}
-                  style={{ animationDelay: "850ms" }}
-                >
-                  {couple.second}
-                </span>
-              </h1>
-            </div>
-          </div>
-
-          {/* Ceremony */}
-          <FadeIn className={styles.card}>
-            <h2 className={styles.heading}>{t.ceremony}</h2>
-            {parents ? (
-              <div className={styles.parents}>
-                {[parents.first, parents.second].map((parent) => (
-                  <p key={parent.name} className={styles.parent}>
-                    {parent.title ? (
-                      <span className={styles.parentTitle}>{parent.title}</span>
-                    ) : null}
-                    <span className={styles.parentName}>{parent.name}</span>
-                  </p>
-                ))}
+                  {t.saveTheDate}
+                </p>
+                <h1 className={styles.archNames}>
+                  <span
+                    className={styles.rise}
+                    style={{ animationDelay: "450ms" }}
+                  >
+                    {couple.first}
+                  </span>
+                  <span
+                    className={`${styles.amp} ${styles.rise}`}
+                    style={{ animationDelay: "650ms" }}
+                  >
+                    &amp;
+                  </span>
+                  <span
+                    className={styles.rise}
+                    style={{ animationDelay: "850ms" }}
+                  >
+                    {couple.second}
+                  </span>
+                </h1>
               </div>
-            ) : null}
-            <p className={styles.announce}>{data.announce}</p>
-            <p className={styles.cardName}>{fullNames.first}</p>
-            <p className={styles.role}>{t.groom}</p>
-            <p className={styles.amp}>&amp;</p>
-            <p className={styles.cardName}>{fullNames.second}</p>
-            <p className={styles.role}>{t.bride}</p>
-          </FadeIn>
-        </section>
+            </div>
 
-        {/* Gallery */}
-        {data.gallery.length > 0 ? (
-          <section className={styles.plain} aria-label={t.gallery}>
-            <FadeIn as="h2" className={styles.heading}>
-              {t.gallery}
-            </FadeIn>
-            <FadeIn delay={200}>
-              <Carousel photos={data.gallery} lang={data.lang} />
+            {/* Ceremony */}
+            <FadeIn className={styles.card}>
+              <h2 className={styles.heading}>{t.ceremony}</h2>
+              {parents ? (
+                <div className={styles.parents}>
+                  {[parents.first, parents.second].map((parent) => (
+                    <p key={parent.name} className={styles.parent}>
+                      {parent.title ? (
+                        <span className={styles.parentTitle}>
+                          {parent.title}
+                        </span>
+                      ) : null}
+                      <span className={styles.parentName}>{parent.name}</span>
+                    </p>
+                  ))}
+                </div>
+              ) : null}
+              <p className={styles.announce}>{data.announce}</p>
+              <p className={styles.cardName}>{fullNames.first}</p>
+              <p className={styles.role}>{t.groom}</p>
+              <p className={styles.amp}>&amp;</p>
+              <p className={styles.cardName}>{fullNames.second}</p>
+              <p className={styles.role}>{t.bride}</p>
             </FadeIn>
           </section>
-        ) : null}
 
-        {/* Reception */}
-        <section
-          className={`${styles.wallpaper} ${styles.cardSection}`}
-          aria-label={t.reception}
-        >
-          <FadeIn className={styles.card}>
-            <h2 className={styles.heading}>{t.reception}</h2>
-            <p className={styles.subheading}>{t.takesPlace}</p>
-            <p className={styles.venue}>{venue.name}</p>
-            {venue.address ? (
-              <p className={styles.address}>{venue.address}</p>
-            ) : null}
+          {/* Gallery */}
+          {data.gallery.length > 0 ? (
+            <section className={styles.plain} aria-label={t.gallery}>
+              <FadeIn as="h2" className={styles.heading}>
+                {t.gallery}
+              </FadeIn>
+              <FadeIn delay={200}>
+                <Carousel photos={data.gallery} lang={data.lang} />
+              </FadeIn>
+            </section>
+          ) : null}
 
-            <p className={styles.timeRow}>
-              <bdi>{data.timeLabel}</bdi>
-              <span>{dateLabel.weekday}</span>
-            </p>
-            <div className={styles.dateRow}>
-              <span className={styles.dateDay}>{dateLabel.day}</span>
-              <span className={styles.dateSide}>
-                <span>{dateLabel.month}</span>
-                <span>{dateLabel.year}</span>
-              </span>
-            </div>
+          {/* Reception */}
+          <section
+            className={`${styles.wallpaper} ${styles.cardSection}`}
+            aria-label={t.reception}
+          >
+            <FadeIn className={styles.card}>
+              <h2 className={styles.heading}>{t.reception}</h2>
+              <p className={styles.subheading}>{t.takesPlace}</p>
+              <p className={styles.venue}>{venue.name}</p>
+              {venue.address ? (
+                <p className={styles.address}>{venue.address}</p>
+              ) : null}
 
-            <p className={styles.countdownLabel}>{t.countdown}</p>
-            <CountdownLine
-              start={data.start}
-              lang={data.lang}
-              className={styles.countdown}
-            />
+              <p className={styles.timeRow}>
+                <bdi>{data.timeLabel}</bdi>
+                <span>{dateLabel.weekday}</span>
+              </p>
+              <div className={styles.dateRow}>
+                <span className={styles.dateDay}>{dateLabel.day}</span>
+                <span className={styles.dateSide}>
+                  <span>{dateLabel.month}</span>
+                  <span>{dateLabel.year}</span>
+                </span>
+              </div>
 
-            <MonthCalendar
-              start={data.start}
-              title={`${dateLabel.month} ${dateLabel.year}`}
-              lang={data.lang}
-            />
+              <p className={styles.countdownLabel}>{t.countdown}</p>
+              <CountdownLine
+                start={data.start}
+                lang={data.lang}
+                className={styles.countdown}
+              />
 
-            <div className={styles.actions}>
-              <AddToCalendar
-                template={data.calendarId}
-                href={calendarUrl}
-                className={styles.textLink}
-              >
-                <CalendarIcon className={styles.linkIcon} />
-                {common.addToCalendar}
-              </AddToCalendar>
-              {venue.mapUrl && !venue.mapQuery ? (
-                <a
-                  href={venue.mapUrl}
-                  target="_blank"
-                  rel="noreferrer"
+              <MonthCalendar
+                start={data.start}
+                title={`${dateLabel.month} ${dateLabel.year}`}
+                lang={data.lang}
+              />
+
+              <div className={styles.actions}>
+                <AddToCalendar
+                  template={data.calendarId}
+                  href={calendarUrl}
                   className={styles.textLink}
                 >
-                  <MapPinIcon className={styles.linkIcon} />
-                  {common.openLocation}
-                </a>
-              ) : null}
-              {data.rsvp ? (
-                <a
-                  href={whatsappUrl(
-                    data.rsvp.whatsapp,
-                    data.rsvp.message ??
-                      t.rsvpMessage(couple.first, couple.second),
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.pill}
-                >
-                  {t.confirm}
-                </a>
-              ) : null}
-            </div>
-          </FadeIn>
-        </section>
+                  <CalendarIcon className={styles.linkIcon} />
+                  {common.addToCalendar}
+                </AddToCalendar>
+                {venue.mapUrl && !venue.mapQuery ? (
+                  <a
+                    href={venue.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.textLink}
+                  >
+                    <MapPinIcon className={styles.linkIcon} />
+                    {common.openLocation}
+                  </a>
+                ) : null}
+                {data.rsvp ? (
+                  <a
+                    href={whatsappUrl(
+                      data.rsvp.whatsapp,
+                      data.rsvp.message ??
+                        t.rsvpMessage(couple.first, couple.second),
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.pill}
+                  >
+                    {t.confirm}
+                  </a>
+                ) : null}
+              </div>
+            </FadeIn>
+          </section>
 
-        {venue.mapQuery ? (
-          <Location
-            heading={t.venueHeading}
-            venue={{ ...venue, mapQuery: venue.mapQuery }}
+          {venue.mapQuery ? (
+            <Location
+              heading={t.venueHeading}
+              venue={{ ...venue, mapQuery: venue.mapQuery }}
+              lang={data.lang}
+            />
+          ) : null}
+
+          {data.guestbook ? (
+            <section
+              className={`${styles.wallpaper} ${styles.cardSection}`}
+              aria-label={data.lang === "ar" ? "دفتر التهاني" : "Guestbook"}
+            >
+              <FadeIn className={styles.card}>
+                <Guestbook
+                  whatsapp={data.guestbook.whatsapp}
+                  couple={couple}
+                  lang={data.lang}
+                />
+              </FadeIn>
+            </section>
+          ) : null}
+
+          <StudioCredit
+            className={styles.credit}
+            guest={guest}
             lang={data.lang}
           />
-        ) : null}
 
-        <StudioCredit
-          className={styles.credit}
-          guest={guest}
-          lang={data.lang}
-        />
-
-        {data.music ? (
-          <MusicPlayer src={data.music} lang={data.lang} look="equalizer" />
-        ) : null}
+          {data.music ? (
+            <MusicPlayer
+              src={data.music}
+              lang={data.lang}
+              look="equalizer"
+              startEvent={OPEN_EVENT}
+            />
+          ) : null}
+        </div>
       </div>
-    </Opener>
+    </>
   );
 }
