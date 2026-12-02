@@ -4,6 +4,7 @@ import RoundPauseIcon from "@/components/icons/RoundPauseIcon";
 import RoundPlayIcon from "@/components/icons/RoundPlayIcon";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/i18n/LangProvider";
+import equalizer from "./MusicPlayer.module.css";
 import type { Lang } from "@/lib/i18n";
 
 const styles = {
@@ -25,6 +26,11 @@ const styles = {
 
 type MusicPlayerProps = {
   src: string;
+  /**
+   * "equalizer": a filled round button (colour from `--music-bg`) showing
+   * dancing bars while playing and a music note while paused.
+   */
+  look?: "default" | "equalizer";
   label?: string;
   /** The invitation's own language, when it can differ from the site's. */
   lang?: Lang;
@@ -44,7 +50,12 @@ const GESTURE_EVENTS = [
 
 const SCROLL_EVENTS = ["scroll", "wheel"] as const;
 
-export default function MusicPlayer({ src, label, lang }: MusicPlayerProps) {
+export default function MusicPlayer({
+  src,
+  label,
+  lang,
+  look = "default",
+}: MusicPlayerProps) {
   const siteLang = useLang();
   const ar = (lang ?? siteLang) === "ar";
   const name = label ?? (ar ? "موسيقى الدعوة" : "Invitation music");
@@ -90,7 +101,8 @@ export default function MusicPlayer({ src, label, lang }: MusicPlayerProps) {
     };
 
     const tryAuto = () => {
-      if (ignore || userPaused.current || started || userTried || !audio.paused) return;
+      if (ignore || userPaused.current || started || userTried || !audio.paused)
+        return;
       audio.play().then(markPlaying, () => {
         if (ignore || started || userTried || !audio.paused) return;
         // Blocked: buffer the track for the first tap, but only once. A
@@ -145,7 +157,8 @@ export default function MusicPlayer({ src, label, lang }: MusicPlayerProps) {
     const scrollTargets: EventTarget[] = [window, document];
     if (document.documentElement) scrollTargets.push(document.documentElement);
     if (document.body) scrollTargets.push(document.body);
-    if (document.scrollingElement) scrollTargets.push(document.scrollingElement);
+    if (document.scrollingElement)
+      scrollTargets.push(document.scrollingElement);
 
     for (const eventName of GESTURE_EVENTS) {
       document.addEventListener(eventName, unlock, {
@@ -222,7 +235,7 @@ export default function MusicPlayer({ src, label, lang }: MusicPlayerProps) {
       <button
         ref={buttonRef}
         type="button"
-        className={styles.control}
+        className={look === "equalizer" ? equalizer.control : styles.control}
         onClick={toggle}
         aria-label={
           ar
@@ -231,10 +244,34 @@ export default function MusicPlayer({ src, label, lang }: MusicPlayerProps) {
         }
         aria-pressed={playing}
       >
-        <span className={styles.glyph}>
-          <RoundPlayIcon className={styles.icon} data-active={!playing ? "true" : "false"} />
-          <RoundPauseIcon className={styles.icon} data-active={playing ? "true" : "false"} />
-        </span>
+        {look === "equalizer" ? (
+          <span className={equalizer.glyph} data-playing={playing}>
+            <span className={equalizer.bars} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className={equalizer.note}
+            >
+              <path d="M9 17.5a2.5 2.5 0 1 1-1.5-2.3V5.5l9-2v11a2.5 2.5 0 1 1-1.5-2.3V7.1l-6 1.33Z" />
+            </svg>
+          </span>
+        ) : (
+          <span className={styles.glyph}>
+            <RoundPlayIcon
+              className={styles.icon}
+              data-active={!playing ? "true" : "false"}
+            />
+            <RoundPauseIcon
+              className={styles.icon}
+              data-active={playing ? "true" : "false"}
+            />
+          </span>
+        )}
       </button>
     </>
   );
