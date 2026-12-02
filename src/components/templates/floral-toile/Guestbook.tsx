@@ -13,8 +13,7 @@ const COPY = {
     message: "Your wishes",
     placeholder: "Wishing you a lifetime of love and happiness…",
     send: "Send wishes",
-    title: (first: string, second: string) =>
-      `💌 Wishes for ${first} & ${second}`,
+    title: (first: string, second: string) => `Wishes for ${first} & ${second}`,
   },
   ar: {
     heading: "دفتر التهاني",
@@ -23,11 +22,14 @@ const COPY = {
     message: "تهنئتك",
     placeholder: "ألف مبروك، ربنا يتمم بخير…",
     send: "ابعت التهنئة",
-    title: (first: string, second: string) => `💌 تهنئة لـ ${first} و${second}`,
+    title: (first: string, second: string) => `تهنئة لـ ${first} و${second}`,
   },
 } as const;
 
 const MAX = 500;
+
+// No emoji or special symbols in the message: some WhatsApp apps show
+// them as "�" when the text arrives through a wa.me link.
 
 type GuestbookProps = {
   whatsapp: string;
@@ -45,7 +47,7 @@ export default function Guestbook({ whatsapp, couple, lang }: GuestbookProps) {
     event.preventDefault();
     const wish = message.trim();
     if (!wish) return;
-    const signature = name.trim() ? `\n\n— ${name.trim()}` : "";
+    const signature = name.trim() ? `\n\n- ${name.trim()}` : "";
     const text = `${t.title(couple.first, couple.second)}\n\n${wish}${signature}`;
     window.open(whatsappUrl(whatsapp, text), "_blank", "noopener,noreferrer");
   }
