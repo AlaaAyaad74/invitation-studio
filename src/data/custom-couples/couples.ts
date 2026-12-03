@@ -2,15 +2,22 @@ import {
   floralToileEvent,
   type FloralToileInvitation,
 } from "@/data/custom-couples/floral-toile";
+import {
+  laceGardenEvent,
+  type LaceGardenInvitation,
+} from "@/data/custom-couples/lace-garden";
 import { heritageEvent, type HeritageInvitation } from "@/data/heritage-script";
 import { googleCalendarUrl } from "@/lib/calendar";
 
 type CustomCoupleBase = {
   /** URL segment, e.g. "omar&salma". */
   slug: string;
-  occasion: "wedding" | "engagement";
   /** Paid option: hide the "Made with ♡ by Invitation Studio" line. */
   hideBranding?: boolean;
+};
+
+type CoupleNames = {
+  occasion: "wedding" | "engagement";
   /** Names in Latin letters, for the browser tab and link previews. */
   latinNames: { first: string; second: string };
 };
@@ -21,15 +28,25 @@ type CustomCoupleBase = {
  */
 export type CustomCouple = CustomCoupleBase &
   (
-    | {
+    | (CoupleNames & {
         /** Heritage Script, in Arabic. Empty `attire` or `venue.city` is hidden. */
         template: "heritage-script";
         invitation: HeritageInvitation;
-      }
-    | {
+      })
+    | (CoupleNames & {
         /** Red engraved flowers on cream, Arabic or English. */
         template: "floral-toile";
         invitation: FloralToileInvitation;
+      })
+    | {
+        /**
+         * Lace envelope in a watercolour garden, for one honoree (bridal
+         * shower, birthday...). The invitation holds all of its wording.
+         */
+        template: "lace-garden";
+        /** Browser tab and link preview title, e.g. "Rema's Bridal Shower". */
+        latinTitle: string;
+        invitation: LaceGardenInvitation;
       }
   );
 
@@ -146,9 +163,44 @@ export const customCouples: readonly CustomCouple[] = [
       ],
     },
   },
+  {
+    // Sample matching the reference video; replace the wording per customer.
+    slug: "rema",
+    template: "lace-garden",
+    latinTitle: "Rema's Bridal Shower",
+    invitation: {
+      lang: "en",
+      calendarId: "rema-bridal-shower",
+      title: { script: "Rema's", main: "Bridal Shower" },
+      coverHint: "اضغط الظرف لفتح الدعوة",
+      heartDate: "31.12.2026",
+      subtitle: "A special gathering to celebrate Jenan's journey to “I do.”",
+      details: {
+        place: "Cairo Egypt",
+        time: "6:00",
+        weekday: "Thursday",
+        date: "31.12.2026",
+      },
+      // Cairo time (no daylight saving in December); end time assumed.
+      start: "2026-12-31T18:00:00+02:00",
+      end: "2026-12-31T22:00:00+02:00",
+      venue: {
+        name: "Sofitel Cairo Nile El Gezirah",
+        address: "Cairo, Egypt",
+        mapUrl: "https://maps.app.goo.gl/kXLU4CAeC6fiJySD7",
+      },
+      countdownLang: "ar",
+      // TODO: the customer's track, e.g. "/voices/rema-voice.mp3".
+      music: "/voices/botanical-voice.mp3",
+      rsvp: { whatsapp: "" },
+    },
+  },
 ];
 
 export function customCoupleEvent(couple: CustomCouple) {
+  if (couple.template === "lace-garden") {
+    return laceGardenEvent(couple.invitation);
+  }
   const event =
     couple.template === "floral-toile"
       ? floralToileEvent(couple.invitation)

@@ -1,6 +1,7 @@
 import FloralToileInvitation from "@/components/templates/floral-toile/Invitation";
 import toileStyles from "@/components/templates/floral-toile/FloralToile.module.css";
 import Invitation from "@/components/templates/heritage-script/Invitation";
+import LaceGardenInvitation from "@/components/templates/lace-garden/Invitation";
 import {
   customCouples,
   getCalendarUrl,
@@ -55,6 +56,15 @@ export async function generateMetadata({
   const couple = getCouple(slug);
   if (!couple) return { title: "Invitation" };
 
+  if (couple.template === "lace-garden") {
+    const { subtitle, details } = couple.invitation;
+    return {
+      title: couple.latinTitle,
+      description: `${subtitle} ${details.weekday} ${details.date}.`,
+      robots: { index: false, follow: true },
+    };
+  }
+
   const { first, second } = couple.latinNames;
   const { dateLabel } = couple.invitation;
   return {
@@ -70,6 +80,15 @@ export default async function CustomCoupleInvitationPage({
   const { slug } = await params;
   const couple = getCouple(slug);
   if (!couple) notFound();
+
+  if (couple.template === "lace-garden") {
+    return (
+      <LaceGardenInvitation
+        data={couple.invitation}
+        guest={{ campaign: couple.slug, hidden: couple.hideBranding }}
+      />
+    );
+  }
 
   if (couple.template === "floral-toile") {
     const data = couple.invitation;
