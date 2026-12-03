@@ -6,6 +6,7 @@ import {
 import { getCouple } from "@/data/custom-couples/couples";
 import { dirOf } from "@/lib/i18n";
 import { floralToileFontClasses, floralToileFontStyle } from "./floral-toile-fonts";
+import { laceGardenFontClasses, laceGardenFontStyle } from "./lace-garden-fonts";
 
 /**
  * Custom couple invitations use the couple's own language and their design's
@@ -21,14 +22,19 @@ export default async function CustomTemplateLayout({
   const { slug } = await params;
   const couple = getCouple(slug);
   const lang = couple?.invitation.lang ?? "ar";
-  const toile = couple?.template === "floral-toile";
+  const fonts =
+    couple?.template === "floral-toile"
+      ? { className: floralToileFontClasses, style: floralToileFontStyle(lang) }
+      : couple?.template === "lace-garden"
+        ? { className: laceGardenFontClasses, style: laceGardenFontStyle(lang) }
+        : { className: heritageFontClasses, style: heritageFontStyle(lang) };
 
   return (
     <div
       lang={lang}
       dir={dirOf(lang)}
-      className={`${toile ? floralToileFontClasses : heritageFontClasses} min-h-full`}
-      style={toile ? floralToileFontStyle(lang) : heritageFontStyle(lang)}
+      className={`${fonts.className} min-h-full`}
+      style={fonts.style}
     >
       {children}
     </div>
