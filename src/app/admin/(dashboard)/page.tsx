@@ -8,6 +8,8 @@ import {
 } from "@/lib/invites/requests";
 import { redisConfigured } from "@/lib/redis";
 import { coupleTitle } from "@/lib/invites/schema";
+import RowActions from "./RowActions";
+import { StatusBadge } from "./status";
 
 type PageProps = { searchParams: Promise<{ status?: string }> };
 
@@ -59,15 +61,16 @@ export default async function AdminRequestsPage({ searchParams }: PageProps) {
         </p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-white">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b border-ink/10 text-xs tracking-wider text-ink-muted uppercase">
               <tr>
                 <th className="px-4 py-3">Received</th>
                 <th className="px-4 py-3">Couple</th>
+                <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Template</th>
                 <th className="px-4 py-3">Event date</th>
                 <th className="px-4 py-3">Contact</th>
-                <th className="px-4 py-3" />
+                <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -76,6 +79,9 @@ export default async function AdminRequestsPage({ searchParams }: PageProps) {
                   <td className="px-4 py-3 whitespace-nowrap">{formatDate(row.createdAt)}</td>
                   <td className="px-4 py-3">
                     <span dir="auto">{coupleTitle(row.form.couple)}</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <StatusBadge status={row.status} />
                   </td>
                   <td className="px-4 py-3">
                     {row.form.template}
@@ -88,10 +94,8 @@ export default async function AdminRequestsPage({ searchParams }: PageProps) {
                     {row.form.contact.name}
                     <span className="block text-xs text-ink-muted">{row.form.contact.email}</span>
                   </td>
-                  <td className="px-4 py-3 text-right">
-                    <Link href={`/admin/requests/${row.id}`} className="underline underline-offset-4">
-                      Open
-                    </Link>
+                  <td className="px-4 py-3 text-right whitespace-nowrap">
+                    <RowActions id={row.id} />
                   </td>
                 </tr>
               ))}

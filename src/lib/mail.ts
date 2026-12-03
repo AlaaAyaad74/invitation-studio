@@ -9,7 +9,15 @@ export function mailFrom() {
   return process.env.REPORT_FROM_EMAIL ?? "Invitation Studio <beth.t@example.com>";
 }
 
-type Mail = { to: string; subject: string; text: string; html: string; replyTo?: string };
+type Mail = {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: string;
+  /** Base64 file contents. */
+  attachments?: { filename: string; content: string }[];
+};
 
 export async function sendMail(mail: Mail) {
   if (!mailConfigured()) throw new Error("RESEND_API_KEY is not set");
@@ -75,6 +83,9 @@ export async function notifyAdminNewRequest(request: InviteRequest) {
     `Template: ${form.template} (${form.lang}, ${form.occasion})`,
     `Date: ${form.date} ${form.startTime}`,
     `Contact: ${form.contact.name}, ${form.contact.email}, +${form.contact.phone}`,
+    ...(request.payment
+      ? [`Payment: ${request.payment.method === "instapay" ? "InstaPay" : "Vodafone Cash"}, receipt: ${request.payment.receipt}`]
+      : []),
     ...(form.notes ? [`Notes: ${form.notes}`] : []),
   ];
   await sendMail({
@@ -99,11 +110,11 @@ export async function sendRequestReceived(request: InviteRequest) {
   const lines = ar
     ? [
         `أهلًا ${request.form.contact.name}،`,
-        `استلمنا بيانات دعوة ${names(request)}. هنراجعها ونبعتلك لينك الدعوة على الإيميل ده أول ما تجهز.`,
+        `استلمنا بيانات دعوة ${names(request)} وإيصال الدفع. هنراجعهم ونبعتلك لينك الدعوة على الواتساب والإيميل ده أول ما تجهز.`,
       ]
     : [
         `Hello ${request.form.contact.name},`,
-        `We received the details for ${names(request)}'s invitation. We'll review them and email you the invitation link as soon as it's ready.`,
+        `We received the details and payment receipt for ${names(request)}'s invitation. We'll review them and send you the invitation link on WhatsApp and to this email as soon as it's ready.`,
       ];
   await sendMail({
     to: request.form.contact.email,

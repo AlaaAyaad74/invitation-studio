@@ -146,7 +146,7 @@ export const elegantInvitationAr: ElegantInvitation = {
   ],
   rsvp: {
     whatsapp: elegantInvitation.rsvp.whatsapp,
-    message: "أهلًا! أكيد هحضر فرح كريم وأميرة، ألف مبروك!",
+    message: "أهلًا!\nأكيد هحضر فرح كريم وأميرة\nألف مبروك!",
     deadline: "ياريت تأكدوا حضوركم قبل 1 مايو 2027",
   },
 };

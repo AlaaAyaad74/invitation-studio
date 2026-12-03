@@ -69,8 +69,8 @@ export const inviteFormSchema = z.object({
   date: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date")
-    .refine((date) => date >= todayInCairo(), "Pick today or a future date")
-    .refine((date) => date <= todayInCairo(MAX_YEARS_AHEAD), "Pick a date within 3 years"),
+    .refine((date) => date >= todayInCairo(), "datePast")
+    .refine((date) => date <= todayInCairo(MAX_YEARS_AHEAD), "dateFar"),
   startTime: z.string().regex(/^\d{2}:\d{2}$/, "Pick a time"),
   endTime: z.string().regex(/^\d{2}:\d{2}$/, "Pick a time"),
   /** Optional wording for the time, e.g. "Seven o'clock in the evening". */

@@ -133,7 +133,7 @@ function rsvpMessage(form: InviteForm) {
   const { first, second } = form.couple;
   const copy = occasionCopy(form);
   return form.lang === "ar"
-    ? `أهلًا! أكيد هحضر ${copy.event} ${first} و${second}، ألف مبروك!`
+    ? `أهلًا!\nأكيد هحضر ${copy.event} ${first} و${second}\nألف مبروك!`
     : `Hello! I would love to confirm my attendance to ${first} & ${second}'s ${copy.event.toLowerCase()}.`;
 }
 

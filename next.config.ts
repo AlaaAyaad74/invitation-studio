@@ -17,6 +17,9 @@ const securityHeaders = [
   },
 ];
 
+/** Cloudinary cloud name (the part after "@" in CLOUDINARY_URL); not a secret. */
+const cloudName = "qiyo8he6";
+
 const nextConfig: NextConfig = {
   // Never ship readable source to the browser.
   productionBrowserSourceMaps: false,
@@ -29,12 +32,12 @@ const nextConfig: NextConfig = {
         : false,
   },
   images: {
-    // Customer photos uploaded through /create live in Vercel Blob.
+    // Customer photos uploaded through /create live in Cloudinary.
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "*.public.blob.vercel-storage.com",
-        pathname: "/requests/**",
+        hostname: "res.cloudinary.com",
+        pathname: `/${cloudName}/image/upload/**`,
       },
     ],
   },

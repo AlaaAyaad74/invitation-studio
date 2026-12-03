@@ -126,7 +126,7 @@ export const coastalLightInvitationAr: CoastalLightInvitation = {
   ],
   rsvp: {
     whatsapp: coastalLightInvitation.rsvp.whatsapp,
-    message: "أهلًا! أكيد هحضر فرح يوسف وهنا، ألف مبروك!",
+    message: "أهلًا!\nأكيد هحضر فرح يوسف وهنا\nألف مبروك!",
     deadline: "ياريت تأكدوا حضوركم قبل 1 سبتمبر 2027",
   },
 };

@@ -138,7 +138,7 @@ export const desertBloomInvitationAr: DesertBloomInvitation = {
   ],
   rsvp: {
     whatsapp: desertBloomInvitation.rsvp.whatsapp,
-    message: "أهلًا! أكيد هحضر فرح علي وهدى، ألف مبروك!",
+    message: "أهلًا!\nأكيد هحضر فرح علي وهدى\nألف مبروك!",
     wish: "علي وهدى، ألف مبروك! ربنا يتمملكم على خير ويسعدكم دايمًا.",
     deadline: "ياريت تأكدوا حضوركم قبل 15 مايو 2027",
   },
