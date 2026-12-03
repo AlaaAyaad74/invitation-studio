@@ -109,7 +109,7 @@
 }
 
 .plan > * + * .moment {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .what {
@@ -163,7 +163,7 @@
 }
 
 .actions > :last-child .action {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .badge {

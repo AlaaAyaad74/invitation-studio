@@ -15,6 +15,7 @@ const CREATE = {
   en: { label: "Create yours", hint: "Add your names, date and photos" },
   ar: { label: "اعمل دعوتك", hint: "ضيف أساميكم والتاريخ والصور" },
 } as const;
+import PriceTag from "@/components/PriceTag";
 
 /**
  * Floating "Order" pill for the /templates/<slug> demos.
@@ -35,7 +36,10 @@ export default function OrderTemplateBar() {
     (t) => t.href && !t.comingSoon && t.href === current,
   );
   // The order message names the template in English, so we know which one.
-  const orderName = templates.find((t) => t.id === template?.id)?.title ?? template?.title ?? "";
+  const orderName =
+    templates.find((t) => t.id === template?.id)?.title ??
+    template?.title ??
+    "";
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -65,10 +69,15 @@ export default function OrderTemplateBar() {
 
   return (
     <>
-      <div aria-hidden className="h-[calc(7.25rem+env(safe-area-inset-bottom))] min-[720px]:hidden" />
+      <div
+        aria-hidden
+        className="h-[calc(7.25rem+env(safe-area-inset-bottom))] min-[720px]:hidden"
+      />
       <div
         className={`fixed bottom-[max(1.15rem,env(safe-area-inset-bottom))] left-3 right-[4.4rem] z-[70] transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] min-[720px]:right-[calc(480px+2rem)] min-[720px]:bottom-8 min-[720px]:left-8 min-[720px]:mx-auto min-[720px]:max-w-sm ${
-          visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[160%] opacity-0"
+          visible
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-[160%] opacity-0"
         }`}
         aria-hidden={!visible}
         inert={!visible}
@@ -102,7 +111,11 @@ export default function OrderTemplateBar() {
             <p className="mt-0.5 text-[10px] tracking-[0.14em] whitespace-nowrap text-white/60 uppercase">
               {copy.price}{" "}
               <span className="text-gold [font-variant-numeric:lining-nums]">
-                {formatPrice("template", lang)}
+                <PriceTag
+                  item="template"
+                  lang={lang}
+                  wasClassName="text-white/80"
+                />
               </span>
             </p>
           </div>

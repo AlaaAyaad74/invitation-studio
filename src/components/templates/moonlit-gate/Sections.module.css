@@ -1,0 +1,335 @@
+/* Shared section styles for the Moonlit Gate invitation body. */
+.section {
+  position: relative;
+  padding: 3.6rem 1.5rem 1.2rem;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--mg-gold);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+.kicker:lang(ar) {
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: 0.7rem 0 0;
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-serif), serif;
+  font-size: 1.95rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.title:lang(ar) {
+  font-style: normal;
+  font-size: 1.6rem;
+}
+
+.value {
+  margin: 0.55rem 0 0;
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-serif), serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.value:lang(ar) {
+  font-size: 1.5rem;
+}
+
+.sub {
+  margin: 0.45rem 0 0;
+  color: var(--mg-muted);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.sub:lang(ar) {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+
+.note {
+  margin: 0.35rem 0 0;
+  color: var(--mg-gold-soft);
+  font-family: var(--font-mg-serif), serif;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+  padding: 0.85rem 1.7rem;
+  border: 1px solid rgba(244, 236, 219, 0.35);
+  border-radius: 999px;
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.34em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.button:lang(ar) {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: var(--mg-gold);
+  background: rgba(216, 180, 110, 0.1);
+  outline: none;
+}
+
+.art {
+  display: block;
+  margin: 0 auto 1.2rem;
+  user-select: none;
+}
+
+.artBouquet {
+  width: min(70%, 240px);
+  height: auto;
+}
+
+.artArch {
+  width: min(92%, 340px);
+  height: auto;
+}
+
+/* Countdown */
+.moon {
+  display: block;
+  width: min(80%, 280px);
+  height: auto;
+  margin: 0 auto 1.2rem;
+  filter: drop-shadow(0 0 14px rgba(255, 214, 150, 0.18));
+}
+
+.units {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 360px;
+  margin: 1.8rem auto 0;
+}
+
+.unit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Each number sits in the hollow of a thin glowing crescent. */
+.moonUnit {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 78px;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.unitCrescent {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(255, 214, 140, 0.45));
+  transform: rotate(-30deg);
+}
+
+/* Little star resting in the crescent's open side. */
+.unitStar {
+  position: absolute;
+  top: 12%;
+  right: 10%;
+  width: 7px;
+  height: 7px;
+  background: var(--mg-gold-soft);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 3px rgba(255, 220, 150, 0.9));
+  animation: unitTwinkle 3s ease-in-out infinite;
+}
+
+.unit:nth-child(2) .unitStar {
+  animation-delay: 0.7s;
+}
+
+.unit:nth-child(3) .unitStar {
+  animation-delay: 1.4s;
+}
+
+.unit:nth-child(4) .unitStar {
+  animation-delay: 2.1s;
+}
+
+.unitValue {
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-serif-latin, var(--font-mg-serif)), serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(255, 230, 180, 0.18);
+  /* Into the crescent's hollow (the crescent is on the left in both languages). */
+  margin-left: 0.45rem;
+}
+
+.unitLabel {
+  /* Same nudge as the number, so the label sits centred under it. */
+  margin-left: 0.45rem;
+  color: var(--mg-gold-soft);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.54rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.unitLabel:lang(ar) {
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+.tick {
+  animation: tick 0.5s ease;
+}
+
+/* Programme */
+.timeline {
+  position: relative;
+  max-width: 360px;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.6rem 2.6rem 1fr;
+  align-items: start;
+  gap: 0.75rem;
+  padding-bottom: 1.6rem;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* The line linking the icons. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.6rem;
+  bottom: 0;
+  inset-inline-start: calc(4.6rem + 0.75rem + 1.3rem - 0.5px);
+  width: 1px;
+  background: var(--mg-line);
+}
+
+.stepTime {
+  padding-top: 0.55rem;
+  color: var(--mg-muted);
+  font-family: var(--font-mg-serif-latin, var(--font-mg-serif)), serif;
+  font-size: 1.05rem;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.stepIcon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border: 1px solid var(--mg-line);
+  border-radius: 50%;
+  background: var(--mg-night-2);
+  color: var(--mg-gold);
+}
+
+.stepIcon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.stepTitle {
+  display: block;
+  padding-top: 0.4rem;
+  color: var(--mg-ivory);
+  font-family: var(--font-mg-serif), serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.stepTitle:lang(ar) {
+  font-style: normal;
+  font-size: 1.15rem;
+}
+
+.stepNote {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--mg-muted);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.8rem;
+}
+
+.credit {
+  padding: 3.4rem 1.5rem 2.4rem;
+  color: var(--mg-muted);
+  font-family: var(--font-mg-sans), sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes unitTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

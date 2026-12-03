@@ -1,9 +1,13 @@
-import HeritageScriptView from "@/components/templates/heritage-script/View";
+import FloralToileInvitation from "@/components/templates/floral-toile/Invitation";
+import toileStyles from "@/components/templates/floral-toile/FloralToile.module.css";
+import Invitation from "@/components/templates/heritage-script/Invitation";
+import LaceGardenInvitation from "@/components/templates/lace-garden/Invitation";
 import InvitationView from "@/components/templates/InvitationView";
 import {
   customCouples,
   getCalendarUrl,
   getCouple,
+  isExpired,
 } from "@/data/custom-couples/couples";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { invitationEvent } from "@/lib/invites/build";
@@ -30,8 +34,27 @@ const OCCASION = {
   },
 } as const;
 
+/** Floral Toile wording for engagements (its own copy is for a wedding). */
+const TOILE_ENGAGEMENT = {
+  en: {
+    ceremony: "Engagement info",
+    reception: "Party info",
+    takesPlace: "The engagement will take place at:",
+    venueHeading: "Engagement venue",
+  },
+  ar: {
+    ceremony: "تفاصيل الخطوبة",
+    reception: "تفاصيل الحفل",
+    takesPlace: "الخطوبة هتكون في:",
+    venueHeading: "مكان الخطوبة",
+  },
+} as const;
+
 export function generateStaticParams() {
-  return customCouples.map((customCouple) => ({ slug: customCouple.slug }));
+  // Couples past their event day are not built; src/proxy.ts covers the rest.
+  return customCouples
+    .filter((customCouple) => !isExpired(customCouple))
+    .map((customCouple) => ({ slug: customCouple.slug }));
 }
 
 export async function generateMetadata({
@@ -40,14 +63,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const robots = { index: false, follow: true };
 
+  // Hand-made couples first; any other slug may be an approved /create request.
   const couple = getCouple(slug);
-  if (couple) {
-    const { first, second } = couple.latinNames;
-    const { dateLabel } = couple.invitation;
+  if (couple && isExpired(couple)) return { title: "Invitation" };
+
+  if (couple?.template === "lace-garden") {
+    const { subtitle, details } = couple.invitation;
     return {
-      title: `${first} & ${second}`,
-      description: `${first} and ${second} invite you to their ${OCCASION[couple.occasion].event} on ${dateLabel.day} ${dateLabel.month} ${dateLabel.year}.`,
-      robots,
+      title: couple.latinTitle,
+      description: `${subtitle} ${details.weekday} ${details.date}.`,
+      robots: { index: false, follow: true },
     };
   }
 
@@ -66,20 +91,57 @@ export async function generateMetadata({
   };
 }
 
-export default async function CustomCoupleInvitationPage({ params }: PageProps) {
+export default async function CustomCoupleInvitationPage({
+  params,
+}: PageProps) {
   const { slug } = await params;
 
-  // Hand-made couples in couples.ts.
+  // Hand-made couples in couples.ts. A slug that isn't one of them may be
+  // an approved /create request (below), so don't 404 here.
   const couple = getCouple(slug);
-  if (couple) {
-    const copy = OCCASION[couple.occasion];
+  if (couple && isExpired(couple)) notFound();
+
+  if (couple?.template === "lace-garden") {
     return (
-      <HeritageScriptView
+      <LaceGardenInvitation
         data={couple.invitation}
-        copy={{ section: copy.section, heading: copy.heading }}
         guest={{ campaign: couple.slug, hidden: couple.hideBranding }}
-        calendarUrl={getCalendarUrl(couple)}
       />
+    );
+  }
+
+  if (couple?.template === "floral-toile") {
+    const data = couple.invitation;
+    return (
+      <div className={toileStyles.frame}>
+        <aside className={toileStyles.cover} aria-hidden="true">
+          <div className={toileStyles.coverArch}>
+            <p className={toileStyles.coverKicker}>
+              {data.lang === "ar" ? "احفظ الميعاد" : "Save the date"}
+            </p>
+            <p className={toileStyles.coverNames}>
+              <span>{data.couple.first}</span>
+              <span className={toileStyles.coverAmp}>&amp;</span>
+              <span>{data.couple.second}</span>
+            </p>
+            <p className={toileStyles.coverDate}>
+              {data.dateLabel.day} {data.dateLabel.month} {data.dateLabel.year}
+            </p>
+          </div>
+        </aside>
+        <main className={toileStyles.stage}>
+          <FloralToileInvitation
+            data={data}
+            copy={
+              couple.occasion === "engagement"
+                ? TOILE_ENGAGEMENT[data.lang]
+                : undefined
+            }
+            guest={{ campaign: couple.slug, hidden: couple.hideBranding }}
+            calendarUrl={getCalendarUrl(couple)}
+          />
+        </main>
+      </div>
     );
   }
 

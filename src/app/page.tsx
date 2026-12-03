@@ -3,6 +3,7 @@ import Features from "@/components/Features";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import OfferModal from "@/components/OfferModal";
 import Reviews from "@/components/Reviews";
 import PhotosPreview from "@/components/photos/PhotosPreview";
 // import Pricing from "@/components/Pricing";
@@ -29,6 +30,7 @@ export default function Home() {
         <FAQ />
       </main>
       <Footer />
+      <OfferModal />
     </>
   );
 }

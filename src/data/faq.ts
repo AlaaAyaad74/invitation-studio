@@ -36,7 +36,7 @@ export const faq: FaqItem[] = [
   {
     question: "How much does it cost?",
     answer:
-      "Prices start from 50 EGP and vary by the type of invitation. Message us on Instagram with what you need and we will send you a quote.",
+      "Prices start from 25 EGP and vary by the type of invitation. Message us on Instagram with what you need and we will send you a quote.",
   },
   {
     question: "How do I pay?",
@@ -76,7 +76,7 @@ const faqAr: FaqItem[] = [
   {
     question: "التكلفة كام؟",
     answer:
-      "الأسعار تبدأ من 50 جنيه وبتختلف حسب نوع الدعوة. ابعتولنا على إنستجرام اللي محتاجينه وهنبعتلكم السعر.",
+      "الأسعار تبدأ من 25 جنيه وبتختلف حسب نوع الدعوة. ابعتولنا على إنستجرام اللي محتاجينه وهنبعتلكم السعر.",
   },
   {
     question: "الدفع بيكون إزاي؟",

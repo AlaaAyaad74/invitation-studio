@@ -1,0 +1,1211 @@
+/* Floral Toile: red engraved flowers on cream. */
+
+.root,
+.opener {
+  --toile-red: #a3243b;
+  --toile-red-deep: #8c1c30;
+  --toile-cream: #f4efe5;
+  --toile-paper: #f8f4ec;
+  --toile-muted: #b7838c;
+  /* MusicPlayer reads these. */
+  --gold: var(--toile-red);
+  --ink: var(--toile-red);
+  --white: #fff;
+}
+
+.root {
+  position: relative;
+  overflow-x: hidden;
+  background: var(--toile-cream);
+  color: var(--toile-red);
+  font-family: var(--font-toile-text), Georgia, serif;
+  text-align: center;
+}
+
+.wallpaper,
+.opener {
+  background-color: var(--toile-paper);
+  background-image: url("/custom-templates/floral-tile.webp");
+  /* Large print, as in the reference: big flowers, few repeats. */
+  background-size: 600px 600px;
+  background-position: center top;
+  background-repeat: repeat;
+}
+
+/* ---------- Opener ---------- */
+
+.opener {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  transition:
+    opacity 900ms ease,
+    visibility 0s linear 900ms;
+}
+
+/* Wallpaper fades once the card is on its way up. */
+.opener[data-phase="leave"] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms ease 450ms,
+    visibility 0s linear 1150ms;
+}
+
+.openerCard {
+  position: relative;
+  z-index: 6;
+  width: min(100%, 21rem);
+  padding: 3.5rem 1.75rem 2.75rem;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 10%, rgba(196, 92, 110, 0.22), transparent 70%),
+    linear-gradient(180deg, #f6efe8, #efe9df);
+  box-shadow:
+    0 30px 60px -24px rgba(90, 14, 28, 0.45),
+    0 0 0 1px rgba(163, 36, 59, 0.08);
+  color: var(--toile-red);
+  font-family: var(--font-toile-text), Georgia, serif;
+  text-align: center;
+  /* "backwards", not "both": a held end state would block the exit transition. */
+  animation: card-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 700ms ease;
+}
+
+/* Pink glow spreading from the top of the card while the heart pops. */
+.openerCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 80% 55% at 50% 12%, rgba(233, 138, 154, 0.38), transparent 70%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+
+.opener:not([data-phase="idle"]) .openerCard::before {
+  opacity: 1;
+}
+
+/* The card lifts off the top with a slight tilt, speeding up as it goes. */
+.opener[data-phase="leave"] .openerCard {
+  transform: translateY(-115vh) rotate(-2.5deg);
+  opacity: 0;
+  transition:
+    transform 800ms cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 700ms ease-in;
+}
+
+/* Heart: brightens, swells, sends out a ring, then fades away. */
+.opener:not([data-phase="idle"]) .openerHeart {
+  animation: heart-pop 620ms cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+}
+
+.opener:not([data-phase="idle"]) .openerHeart::before {
+  animation: ring-pop 620ms ease-out forwards;
+}
+
+.opener:not([data-phase="idle"]) .openerHeart::after {
+  animation: none;
+  opacity: 0;
+}
+
+/* Divider flower blooms out. */
+.opener:not([data-phase="idle"]) .openerRuleFlower {
+  animation: flower-bloom 560ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.22);
+    background: #e98a9a;
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.45);
+    background: #f4b8c2;
+    opacity: 0;
+  }
+}
+
+@keyframes ring-pop {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes flower-bloom {
+  to {
+    scale: 2.3;
+    rotate: 140deg;
+    color: #c94f64;
+  }
+}
+
+.openerNames {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-toile-display), "Times New Roman", serif;
+  font-size: 2.4rem;
+  line-height: 1.15;
+}
+
+.openerAmp {
+  font-family: var(--font-toile-script), cursive;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.openerRule {
+  position: relative;
+  display: block;
+  width: 7.5rem;
+  height: 1px;
+  margin: 1.1rem auto 0.9rem;
+  background: linear-gradient(90deg, transparent, var(--toile-red), transparent);
+}
+
+.openerDate {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--toile-muted);
+}
+
+.openerInvites {
+  margin: 1.4rem 0 1.6rem;
+  font-size: 1.05rem;
+  color: var(--toile-muted);
+}
+
+.openerButton {
+  min-width: 7.5rem;
+  padding: 0.7rem 1.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--toile-red);
+  box-shadow: 0 10px 20px -10px rgba(140, 28, 48, 0.8);
+  color: #fff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.openerButton:hover,
+.openerButton:focus-visible {
+  background: var(--toile-red-deep);
+  transform: translateY(-1px);
+}
+
+.openerButton:focus-visible {
+  outline: 2px solid var(--toile-red);
+  outline-offset: 3px;
+}
+
+.openerRuleFlower {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.95rem;
+  height: 0.95rem;
+  translate: -50% -50%;
+  color: var(--toile-red);
+}
+
+/* Heart badge with a ripple, on top of the cover card. */
+.openerHeart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  margin: -1.4rem auto 1.4rem;
+  border-radius: 999px;
+  background: var(--toile-red);
+  box-shadow: 0 10px 22px -8px rgba(140, 28, 48, 0.7);
+}
+
+.openerHeart::before,
+.openerHeart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(163, 36, 59, 0.45);
+  border-radius: inherit;
+  animation: ripple 2.4s ease-out infinite;
+}
+
+.openerHeart::after {
+  animation-delay: 1.2s;
+}
+
+.openerHeart svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: #fff;
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+/* Flowers thrown out of the "Open" button. */
+.burst {
+  position: fixed;
+  z-index: 102;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.burstFlower {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: burst 1400ms cubic-bezier(0.16, 0.84, 0.3, 1) both;
+}
+
+/* Small flowers falling over the page. */
+.falling {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A lane is as tall as the section, so % moves are relative to it. */
+.fallLane {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  animation: fall linear infinite;
+}
+
+.fallFlower {
+  display: block;
+  animation: sway ease-in-out infinite alternate;
+}
+
+/* Entrance animations wait for "Open". */
+.rise {
+  display: block;
+  opacity: 0;
+}
+
+.content[data-open="true"] .rise {
+  animation: rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Arch ---------- */
+
+.hero {
+  display: grid;
+  place-items: center;
+  /* The ceremony card's top peeks in at the bottom of the first screen. */
+  min-height: calc(100svh - 6rem);
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+
+.arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(80%, 19rem);
+  aspect-ratio: 3 / 4.3;
+  border: 1.5px solid var(--toile-red);
+  border-radius: 999px;
+  outline: 1px solid rgba(163, 36, 59, 0.55);
+  outline-offset: 5px;
+  background: var(--toile-cream);
+  box-shadow: 0 0 0 5px var(--toile-cream);
+}
+
+.kicker {
+  margin: 0 0 2.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.kicker:lang(ar) {
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+.archNames {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-family: var(--font-toile-display), "Times New Roman", serif;
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.1;
+  /* Names as written: capital first letter only. */
+}
+
+.amp {
+  margin: 0;
+  font-family: var(--font-toile-script), cursive;
+  font-size: 2.8rem;
+  line-height: 1;
+  text-transform: none;
+}
+
+/* ---------- Cards ---------- */
+
+.cardSection {
+  padding: 3rem 1.6rem;
+}
+
+/* Arch and ceremony card in one section, on one wallpaper. */
+.opening {
+  position: relative;
+  overflow: hidden;
+  padding: 0 1.6rem 3rem;
+}
+
+.opening .hero {
+  margin-inline: -1.6rem;
+}
+
+.card {
+  padding: 2.4rem 1.4rem 2.6rem;
+  border: 1.5px solid var(--toile-red);
+  background: var(--toile-cream);
+  box-shadow: 0 0 0 6px var(--toile-cream);
+}
+
+.heading {
+  margin: 0 0 1.6rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.heading:lang(ar) {
+  font-size: 1.6rem;
+}
+
+.parents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1.6rem;
+}
+
+.parent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.parent + .parent {
+  border-inline-start: 1px solid var(--toile-red);
+}
+
+.parentTitle {
+  color: var(--toile-muted);
+  font-size: 0.8rem;
+}
+
+.parentName {
+  font-weight: 600;
+}
+
+.announce {
+  max-width: 18rem;
+  margin: 0 auto 1.8rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.announce:lang(ar) {
+  font-size: 1.1rem;
+}
+
+.cardName {
+  margin: 0;
+  font-family: var(--font-toile-display), "Times New Roman", serif;
+  /* Fits two names ("YOUSSEF ESSAM") on one line in a phone-wide card. */
+  font-size: clamp(1.7rem, 8.4vw, 2.3rem);
+  line-height: 1.15;
+  /* Names as written: capital first letter only. */
+}
+
+.role {
+  margin: 0.55rem 0 1.1rem;
+  color: var(--toile-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.role:lang(ar) {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+/* ---------- Gallery ---------- */
+
+.plain {
+  padding: 3.4rem 0 3rem;
+  background: var(--toile-cream);
+}
+
+.carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 340px);
+  height: 340px;
+  margin-inline: auto;
+  perspective: 1000px;
+  touch-action: pan-y;
+}
+
+/*
+ * Cover-flow: each step away from the front moves a photo 60% aside,
+ * 150px back, turns it 45deg and shrinks it (down to 70%).
+ */
+.slide {
+  position: absolute;
+  height: 92%;
+  aspect-ratio: 0.8 / 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: #1b1b1b;
+  box-shadow: 0 20px 30px -12px rgba(40, 10, 16, 0.45);
+  cursor: pointer;
+  transform: translateX(calc(var(--offset) * 60%))
+    translateZ(calc(var(--distance) * -150px))
+    rotateY(calc(var(--offset) * 45deg))
+    scale(max(0.7, calc(1 - var(--distance) * 0.15)));
+  /* Gentle ease-in-out glide, no snap at either end. */
+  transition:
+    transform 1200ms cubic-bezier(0.45, 0.05, 0.25, 1),
+    opacity 900ms ease-in-out;
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Front photo: a soft light ring. */
+.slide[data-current="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+/* Follow the finger exactly, and jump (not sweep) when wrapping round. */
+.track[data-dragging="true"] .slide,
+.slide[data-instant="true"] {
+  transition: none;
+}
+
+.slide[data-current="true"] {
+  cursor: default;
+}
+
+.slide:focus-visible {
+  outline: 2px solid var(--toile-red);
+  outline-offset: 3px;
+}
+
+.slideImage {
+  object-fit: cover;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(163, 36, 59, 0.22);
+  cursor: pointer;
+  transition:
+    width 400ms ease,
+    background 400ms ease;
+}
+
+.dot[data-active="true"] {
+  width: 1.5rem;
+  background: rgba(163, 36, 59, 0.75);
+}
+
+/* ---------- Reception ---------- */
+
+.subheading {
+  margin: 0 auto 0.6rem;
+  max-width: 15rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.venue {
+  margin: 0;
+  font-family: var(--font-toile-display), "Times New Roman", serif;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.address {
+  margin: 0.25rem 0 0;
+  color: var(--toile-muted);
+  font-size: 0.9rem;
+}
+
+.timeRow {
+  display: flex;
+  justify-content: center;
+  gap: 2.2rem;
+  margin: 1.6rem 0 0.4rem;
+  color: var(--toile-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.dateDay {
+  padding-inline-end: 0.9rem;
+  border-inline-end: 1px solid var(--toile-red);
+  font-family: var(--font-toile-text-latin, var(--font-toile-text)), Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.dateSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+
+.countdownLabel {
+  margin: 1.8rem 0 0.5rem;
+  color: var(--toile-muted);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.countdown {
+  margin: 0 0 1.8rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.calendar {
+  padding: 1.2rem 0.9rem 1.4rem;
+  border-radius: 2px;
+  background: var(--toile-red);
+  color: #fff;
+}
+
+.calendarTitle {
+  margin: 0 0 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 0.55rem;
+  font-size: 0.85rem;
+}
+
+.calendarHead {
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.7rem;
+}
+
+.calendarDay {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 1.9rem;
+}
+
+.calendarNumber {
+  position: relative;
+  font-family: var(--font-toile-text-latin, var(--font-toile-text)), Georgia, serif;
+}
+
+.calendarDay[data-event="true"] .calendarNumber {
+  color: var(--toile-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.calendarHeart {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1.85rem;
+  height: 1.85rem;
+  translate: -50% -50%;
+  fill: #fff;
+  /* Pulse: grows and glows, then settles (runs even with reduced motion,
+     it is small and slow). */
+  animation: heart-pulse 1.4s ease-in-out infinite;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.6rem;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--toile-red);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.textLink:hover,
+.textLink:focus-visible {
+  color: var(--toile-red-deep);
+}
+
+.linkIcon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.pill {
+  margin-top: 0.4rem;
+  padding: 0.65rem 1.9rem;
+  border-radius: 999px;
+  background: var(--toile-red);
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 200ms ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  background: var(--toile-red-deep);
+}
+
+/* ---------- Guestbook ---------- */
+
+.guestbook {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.guestbook .heading {
+  margin-bottom: 0;
+}
+
+.guestbookIntro {
+  max-width: 17rem;
+  margin: 0 0 0.4rem;
+  color: var(--toile-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: start;
+}
+
+.fieldLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fieldLabel:lang(ar) {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid rgba(163, 36, 59, 0.35);
+  border-radius: 10px;
+  background: #fffaf3;
+  color: #5a1622;
+  font: inherit;
+  font-size: 1rem;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.input::placeholder {
+  color: rgba(163, 36, 59, 0.4);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--toile-red);
+  box-shadow: 0 0 0 3px rgba(163, 36, 59, 0.15);
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--toile-muted);
+  font-size: 0.75rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pillIcon {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
+/* ---------- Location ---------- */
+
+.location {
+  padding: 3rem 1.25rem 2.4rem;
+  background: var(--toile-cream);
+}
+
+.locationName,
+.locationAddress {
+  margin: 0;
+  color: #b4566a;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.map {
+  position: relative;
+  height: 19rem;
+  margin-top: 1.4rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e8e2d6;
+  box-shadow: 0 18px 36px -24px rgba(90, 14, 28, 0.55);
+}
+
+.mapFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mapOpen {
+  position: absolute;
+  top: 0.6rem;
+  inset-inline-start: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  color: #1a73e8;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mapOpenIcon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+  color: var(--toile-red);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.directions:hover,
+.directions:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.directionsIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+/* RTL: the arrow points the other way. */
+.directionsIcon:dir(rtl) {
+  scale: -1 1;
+}
+
+.credit {
+  padding: 1.6rem 1.5rem 5.5rem;
+  background: var(--toile-cream);
+  color: var(--toile-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.97);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  15% {
+    scale: 1.14;
+  }
+
+  30% {
+    scale: 1;
+  }
+}
+
+@keyframes heart-pulse {
+  0%,
+  100% {
+    scale: 1;
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+
+  50% {
+    scale: 1.18;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--spin));
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-3%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1)) rotate(0deg);
+  }
+
+  to {
+    transform: translateX(var(--sway)) rotate(var(--spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content[data-open="true"] .rise {
+    animation: none;
+  }
+
+  .rise {
+    opacity: 1;
+  }
+}
+
+/* ---------- Page frame: phone-width column, wallpaper around it ---------- */
+
+.frame {
+  min-height: 100svh;
+  background-color: #efe6da;
+  background-image: url("/custom-templates/floral-tile.webp");
+  background-size: 420px 420px;
+}
+
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-width: 280px;
+  max-width: 480px;
+  min-height: 100svh;
+  margin-inline: auto;
+  overflow-x: hidden;
+  box-shadow: 0 0 60px -10px rgba(90, 14, 28, 0.45);
+}
+
+/* Desktop: big flower panel on the left, the invitation on the right. */
+.cover {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .cover {
+    position: fixed;
+    inset: 0 480px 0 0;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: var(--toile-paper, #f8f4ec);
+    background-image: url("/custom-templates/floral-tile.webp");
+    background-size: 820px 820px;
+    background-position: center;
+  }
+
+  /* Soft cream glow behind the arch, darker red at the edges. */
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 55% at 50% 50%, rgba(248, 244, 236, 0.55), transparent 75%),
+      linear-gradient(180deg, rgba(120, 18, 36, 0.08), rgba(120, 18, 36, 0.22));
+  }
+
+  .stage {
+    margin-right: 0;
+    margin-left: auto;
+    width: 480px;
+    max-width: none;
+    box-shadow:
+      -1.5px 0 0 #a3243b,
+      -32px 0 80px -24px rgba(90, 14, 28, 0.55);
+  }
+
+  /* The opening card covers only the invitation column. */
+  .opener {
+    left: auto;
+    width: 480px;
+  }
+}
+
+.coverArch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(26rem, 46vh, 70%);
+  aspect-ratio: 3 / 4.3;
+  border: 2px solid #a3243b;
+  border-radius: 999px;
+  outline: 1px solid rgba(163, 36, 59, 0.55);
+  outline-offset: 8px;
+  background: #f4efe5;
+  box-shadow:
+    0 0 0 8px #f4efe5,
+    0 40px 80px -30px rgba(90, 14, 28, 0.6);
+  color: #a3243b;
+  text-align: center;
+  animation: card-in 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.coverKicker {
+  margin: 0 0 2.2rem;
+  font-family: var(--font-toile-text), Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.coverKicker:lang(ar) {
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.coverNames {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-toile-display), "Times New Roman", serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  line-height: 1.1;
+  /* Names as written: capital first letter only. */
+}
+
+.coverAmp {
+  font-family: var(--font-toile-script), cursive;
+  font-size: 0.85em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.coverDate {
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(163, 36, 59, 0.4);
+  font-family: var(--font-toile-text), Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+}
+
+/* Red rule where a flower section meets a plain one. */
+.root .wallpaper {
+  border-block: 1.5px solid var(--toile-red);
+}
+
+/* The first section starts the page: no rule above it. */
+.root .opening {
+  border-top: 0;
+}

@@ -8,7 +8,8 @@ import { useLang } from "@/components/i18n/LangProvider";
 import { LuArrowUpRight } from "react-icons/lu";
 import OrderButton, { channelIcons } from "@/components/OrderButton";
 import ShareButton from "@/components/ShareButton";
-import { contactCopy, formatPrice, primaryContact } from "@/lib/contact";
+import PriceTag from "@/components/PriceTag";
+import { contactCopy, primaryContact } from "@/lib/contact";
 
 const OrderIcon = channelIcons[primaryContact.channel];
 import type { InvitationVideo } from "@/data/videos";
@@ -295,7 +296,7 @@ export default function VideoCard({
           {contactCopy[lang].order}
           <span aria-hidden className="h-3 w-px bg-white/30" />
           <span className="text-gold [font-variant-numeric:lining-nums]">
-            {formatPrice("video", lang)}
+            <PriceTag item="video" lang={lang} wasClassName="text-white" />
           </span>
           <span
             aria-hidden

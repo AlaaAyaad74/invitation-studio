@@ -6,12 +6,12 @@ import type { IconType } from "react-icons";
 import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { LuCheck, LuCopy, LuSend, LuX } from "react-icons/lu";
 import { useLang } from "@/components/i18n/LangProvider";
+import PriceTag from "@/components/PriceTag";
 import { useDialog } from "@/hooks/useDialog";
 import type { Lang } from "@/lib/i18n";
 import {
   contactCopy,
   contactLinkProps,
-  formatPrice,
   orderMessage,
   primaryContact,
   type OrderKind,
@@ -135,7 +135,7 @@ export default function OrderButton({
     <>
       {withIcon ? <ChannelIcon aria-hidden className="h-4 w-4 shrink-0" /> : null}
       {contactCopy[lang].orderLabels[kind]}
-      <span className="opacity-70 [font-variant-numeric:lining-nums]">· {formatPrice(kind, lang)}</span>
+      <span className="opacity-70 [font-variant-numeric:lining-nums]">· <PriceTag item={kind} lang={lang} /></span>
     </>
   );
 
@@ -180,7 +180,7 @@ export default function OrderButton({
         ? createPortal(
             <OrderSheet
               lang={lang}
-              price={formatPrice(kind, lang)}
+              kind={kind}
               message={message}
               copied={copied}
               trackingProps={trackingProps}
@@ -197,7 +197,7 @@ export default function OrderButton({
 
 function OrderSheet({
   lang,
-  price,
+  kind,
   message,
   copied,
   trackingProps,
@@ -206,8 +206,8 @@ function OrderSheet({
   onClose,
 }: {
   lang: Lang;
-  /** Price of the ordered item, e.g. "150 EGP". */
-  price: string;
+  /** What is ordered: drives the price shown. */
+  kind: OrderKind;
   message: string;
   copied: boolean;
   trackingProps: Record<string, string>;
@@ -315,7 +315,9 @@ function OrderSheet({
         </h2>
         <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-white px-3 py-1 text-sm text-ink-muted">
           {contactCopy[lang].price}
-          <span className="font-display text-lg leading-none text-ink [font-variant-numeric:lining-nums]">{price}</span>
+          <span className="flex items-baseline gap-1.5 [font-variant-numeric:lining-nums]">
+            <PriceTag item={kind} lang={lang} className="font-display text-lg leading-none text-ink" />
+          </span>
         </p>
 
         <ol className="mt-4 space-y-2.5">

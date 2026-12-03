@@ -1,0 +1,809 @@
+/* Lace Garden: lace envelope and lace heart in a watercolour garden. */
+
+.frame {
+  --lace-cream: #f1eee9;
+  --lace-ink: #6d6460;
+  --lace-ink-soft: #9a908a;
+  --lace-mist: #a9a59e;
+  --lace-rsvp: #898a6a;
+
+  min-height: 100svh;
+  /* Wide screens: the invitation is a phone-sized column. */
+  background: #e6e3dc;
+  color: var(--lace-ink);
+  font-family: var(--font-lace-text), "Helvetica Neue", Arial, sans-serif;
+}
+
+.page {
+  position: relative;
+  max-width: 30rem;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: var(--lace-cream);
+  text-align: center;
+  box-shadow: 0 0 60px -20px rgba(70, 60, 50, 0.25);
+}
+
+/* ---------- Wide screens: panel beside the invitation ---------- */
+
+.cover {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .cover {
+    position: fixed;
+    inset: 0 480px 0 0;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: #aaa6a2;
+    background-size: cover;
+    background-position: center bottom;
+  }
+
+  .coverHeart {
+    position: relative;
+    width: min(30rem, 62vh, 80%);
+    margin-bottom: 18vh;
+    animation: heart-fade 1400ms ease 200ms both;
+  }
+
+  .coverText {
+    position: absolute;
+    inset: 24% 20% 28%;
+    display: grid;
+    place-content: center;
+    gap: 0.9rem;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  }
+
+  .coverTitle {
+    margin: 0;
+    font-family: var(--font-lace-script), cursive;
+    font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    line-height: 1;
+  }
+
+  .coverDate {
+    margin: 0;
+    font-family: var(--font-lace-display-latin, var(--font-lace-display)), serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* The invitation: a phone-width column on the right. (".frame" first:
+     these must beat the base rules further down.) */
+  .frame .page {
+    z-index: 1;
+    width: 480px;
+    max-width: none;
+    margin-right: 0;
+    margin-left: auto;
+    box-shadow: -24px 0 70px -20px rgba(60, 50, 45, 0.45);
+  }
+
+  /* The envelope cover fills only the invitation column. */
+  .frame .opener {
+    left: auto;
+    width: 480px;
+  }
+
+  .frame .openerColumn {
+    max-width: none;
+  }
+}
+
+/* ---------- Cover ---------- */
+
+.opener {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #e6e3dc;
+  transition:
+    opacity 150ms ease,
+    visibility 0s linear 150ms;
+}
+
+.opener[data-phase="leave"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Title, envelope and hint sit centred in the space above the garden;
+   the garden stays at the bottom. On short screens the garden slides down
+   past the edge rather than covering the envelope. */
+.openerColumn {
+  position: relative;
+  max-width: 30rem;
+  height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  display: grid;
+  /* minmax(0, …): the envelope picture's own 1123px width must not
+     widen the column and push everything off centre. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  background: var(--lace-cream);
+  text-align: center;
+}
+
+.openerTop {
+  position: relative;
+  min-width: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 7svh, 4rem) 1rem 0;
+}
+
+/* Cover: the garden, full width, right under the hint, as in the
+   reference. In the flow (not pinned to the bottom), so on short screens
+   it slides down past the edge instead of covering the envelope. */
+.openerGarden {
+  /* A little wider than the screen, as in the reference. */
+  width: 116%;
+  margin: -3.5rem 0 0 -8%;
+  aspect-ratio: 1080 / 870;
+  background-size: 100% auto;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  /* Tree tops melt into the cream sky. */
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+}
+
+.openerTitle {
+  position: relative;
+  /* Breaks after "Bridal", as in the reference. */
+  max-width: 7em;
+  margin: 0;
+  color: #645c58;
+  font-family: var(--font-lace-script), cursive;
+  font-size: clamp(2.35rem, 11.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.blurWord {
+  display: inline-block;
+}
+
+/* As in the reference: every letter is there from the start, soft and
+   faint, and comes into focus on its own beat. */
+.blurPiece {
+  display: inline-block;
+  opacity: 0;
+}
+
+.opener[data-ready="true"] .blurPiece {
+  animation: focus-in 420ms ease-out var(--d) both;
+}
+
+/* "Save the Date": same letter by letter blur, once the heart is in. */
+.heartPiece {
+  display: inline-block;
+  opacity: 0;
+}
+
+.page[data-open="true"] .heartPiece {
+  animation: blur-in 600ms ease calc(var(--d) + 1750ms) both;
+}
+
+.envelope {
+  position: relative;
+  z-index: 2;
+  width: min(78%, 23rem);
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: fade-in 900ms ease 200ms backwards;
+  transition: transform 250ms ease;
+}
+
+.envelope:active {
+  transform: scale(0.97);
+}
+
+.envelope:focus-visible {
+  outline: 2px solid var(--lace-ink-soft);
+  outline-offset: 6px;
+}
+
+.envelopeImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(80, 66, 58, 0.18));
+}
+
+.openerHint {
+  position: relative;
+  z-index: 2;
+  min-height: 1.6em;
+  margin: 0.6rem 0 0;
+  color: #4f4844;
+  font-family: var(--font-lace-arabic), var(--font-lace-text), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* ---------- Lace heart ---------- */
+
+.hero {
+  position: relative;
+  height: 80svh;
+  min-height: 34rem;
+  max-height: 50rem;
+  overflow: hidden;
+  background: #aaa6a2;
+}
+
+/* Misty garden, full bleed; its grey sky is the backdrop of the heart. */
+.heroGarden {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.heart {
+  position: relative;
+  z-index: 1;
+  width: min(97%, 28rem);
+  margin: 1.5svh auto 0;
+  opacity: 0;
+}
+
+.heartImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(60, 56, 50, 0.25));
+}
+
+.heartText {
+  position: absolute;
+  inset: 22% 18% 26%;
+  display: grid;
+  place-content: center;
+  gap: 0.7rem;
+  color: #fff;
+}
+
+.heartTitle {
+  max-width: 10rem;
+  margin: 0 auto;
+  font-family: var(--font-lace-script), cursive;
+  font-size: clamp(2.5rem, 12vw, 3.3rem);
+  line-height: 0.95;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.heartDate {
+  min-height: 1.3em;
+  margin: 0;
+  font-family: var(--font-lace-display-latin, var(--font-lace-display)), serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Timings measured on the reference, from the tap. */
+/* As in the reference: the heart rises from below into place, growing
+   solid on the way; its text starts once it has landed (~1.7s). */
+.page[data-open="true"] .heart {
+  /* Two curves: the rise slows as it lands; the fade is even all the way,
+     so the heart stays see-through for most of the climb. */
+  animation:
+    heart-rise 1600ms cubic-bezier(0.25, 0.5, 0.3, 1) 100ms both,
+    heart-fade 1600ms linear 100ms both;
+}
+
+/* ---------- Music ---------- */
+
+.music {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 9%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+}
+
+.page[data-open="true"] .music {
+  animation: fade-in 700ms ease 1800ms both;
+}
+
+.musicButton {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(225, 222, 222, 0.82);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.musicButton svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: #fff;
+}
+
+.musicButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Three white pills each side, tucked half under the button (as in the
+   reference): short while paused, stretching and pulsing while playing. */
+.musicBars {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 3.2rem;
+}
+
+.musicBars[data-side="start"] {
+  margin-inline-end: -1.1rem;
+}
+
+.musicBars[data-side="end"] {
+  margin-inline-start: -1.1rem;
+}
+
+.musicBars span {
+  width: 0.5rem;
+  height: 0.95rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(80, 70, 60, 0.15);
+  transition: height 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.music[data-playing="true"] .musicBars span {
+  height: calc(var(--peak) * 3rem);
+  animation-name: bar;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* ---------- Countdown ---------- */
+
+.countdownSection {
+  padding: 1.6rem 1.25rem 2.6rem;
+}
+
+.script {
+  margin: 0 0 1.1rem;
+  color: var(--lace-ink);
+  font-family: var(--font-lace-script), cursive;
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.ink {
+  display: inline-block;
+  /* Room for the swashes, which reach past the letter boxes. */
+  padding: 0 0.3em;
+  clip-path: inset(0 100% 0 0);
+}
+
+.ink:dir(rtl) {
+  clip-path: inset(0 0 0 100%);
+}
+
+/* Pen speed: letter by letter, as the reference writes it. */
+.script[data-play="true"] .ink {
+  animation: write 1400ms linear 50ms forwards;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.countdownCell {
+  display: flex;
+  align-items: flex-start;
+}
+
+.countdownUnit {
+  display: grid;
+  justify-items: center;
+  min-width: 3.4rem;
+}
+
+.countdownValue {
+  font-family: var(--font-lace-display-latin, var(--font-lace-display)), serif;
+  font-size: 2.35rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdownColon {
+  padding: 0 0.2rem;
+  font-family: var(--font-lace-display-latin, var(--font-lace-display)), serif;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--lace-ink-soft);
+}
+
+.countdownLabel {
+  margin-top: 0.8rem;
+  color: var(--lace-ink-soft);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.countdownLabel:lang(ar) {
+  letter-spacing: 0.08em;
+  font-family: var(--font-lace-arabic), sans-serif;
+  font-size: 0.72rem;
+}
+
+.countdownDone {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.ornament {
+  display: block;
+  width: min(16rem, 80%);
+  margin: 1.6rem auto 0;
+  fill: none;
+  stroke: #7d7470;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ornamentFill {
+  fill: #7d7470;
+  stroke: none;
+}
+
+/* ---------- Card ---------- */
+
+/* The whole tall garden, full width: the card sits on its cream sky and
+   the lawn, the fountain and the roses show below it. */
+.cardSection {
+  position: relative;
+  aspect-ratio: 1080 / 2120;
+  padding-top: 8%;
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.cardWrap {
+  position: relative;
+  z-index: 2;
+  width: min(91%, 27rem);
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 978 / 1520;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Sizes below are in card widths (cqw), measured on the reference. */
+  padding: 19% 8% 0;
+  background-size: 100% 100%;
+  color: #5f5754;
+  /* Soft grey shadow on every side, a little deeper below. Follows the
+     torn paper edge (and the pin), which box-shadow would not. */
+  filter: drop-shadow(0 0 6px rgba(60, 50, 45, 0.35)) drop-shadow(0 8px 16px rgba(60, 50, 45, 0.2));
+}
+
+.cardTitle {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  font-weight: 400;
+}
+
+.cardScript {
+  font-family: var(--font-lace-script), cursive;
+  font-size: 18.5cqw;
+  line-height: 1.1;
+}
+
+.cardMain {
+  max-width: 80cqw;
+  margin-top: 5cqw;
+  font-family: var(--font-lace-display), serif;
+  font-size: 19cqw;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.cardSubtitle {
+  max-width: 84cqw;
+  margin: 10cqw 0 0;
+  font-size: 4cqw;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+  width: 100%;
+  margin: 13cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.details li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3cqw;
+  font-size: 4.5cqw;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.detailIcon {
+  width: 10.5cqw;
+  height: 10.5cqw;
+  fill: none;
+  stroke: var(--lace-ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hangs off the bottom right corner, as in the reference. */
+.locationBadge {
+  position: absolute;
+  z-index: 3;
+  right: -2.5%;
+  bottom: -8.5%;
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.locationBadge:hover {
+  transform: scale(1.05) rotate(-6deg);
+}
+
+.locationBadge:focus-visible {
+  outline: 2px solid var(--lace-ink);
+  outline-offset: 4px;
+}
+
+.locationBadge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- RSVP ---------- */
+
+.rsvpSection {
+  padding: 3.2rem 1rem 2.5rem;
+  background: var(--lace-rsvp);
+  color: #f4f1ea;
+}
+
+.rsvp {
+  display: grid;
+  gap: 1.7rem;
+  max-width: 26rem;
+  margin: 0 auto;
+  text-align: start;
+}
+
+.rsvpField {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rsvpLabel {
+  padding: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rsvp:lang(ar) .rsvpLabel {
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.rsvpInput {
+  width: 100%;
+  height: 2.4rem;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.rsvpInput:focus-visible {
+  outline: none;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rsvpChoices {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.rsvpChoice {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.rsvpChoice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvpChoice span {
+  display: block;
+  padding: 0.7rem 0.75rem;
+  background: rgba(255, 255, 255, 0.17);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background 200ms ease,
+    color 200ms ease;
+}
+
+.rsvpChoice input:checked + span {
+  background: #fff;
+  color: var(--lace-ink);
+}
+
+.rsvpChoice input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.rsvpSend {
+  height: 2.6rem;
+  border: 0;
+  background: #fff;
+  color: var(--lace-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rsvpSend:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rsvpSend:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.rsvpNote {
+  margin: -0.9rem 0 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.creditBand {
+  padding: 1rem 1rem 2.5rem;
+  background: var(--lace-rsvp);
+  color: #f4f1ea;
+}
+
+.credit {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes focus-in {
+  from {
+    opacity: 0.3;
+    filter: blur(7px);
+  }
+  60% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes heart-rise {
+  from {
+    transform: translateY(35%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes heart-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes write {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bar {
+  from {
+    transform: scaleY(0.55);
+  }
+}
+

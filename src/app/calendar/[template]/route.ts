@@ -1,4 +1,5 @@
 import { calendarEvents as events } from "@/data/calendar-events";
+import { isCalendarIdExpired } from "@/data/custom-couples/couples";
 import { androidCalendarUrl, toIcs, type CalendarEvent } from "@/lib/calendar";
 import { invitationEvent } from "@/lib/invites/build";
 import { buildFromRequest, getInviteBySlug } from "@/lib/invites/requests";
@@ -67,8 +68,9 @@ export async function GET(
   const { template: raw } = await context.params;
   // iOS Safari opens the Calendar sheet most reliably for URLs ending in .ics.
   const template = raw.replace(/\.ics$/i, "");
-  const event = await findEvent(template);
-  if (!event) {
+  const event = events[template];
+  // A couple's calendar link stops with their invitation page.
+  if (!event || isCalendarIdExpired(template)) {
     return new Response("Calendar event not found", { status: 404 });
   }
 

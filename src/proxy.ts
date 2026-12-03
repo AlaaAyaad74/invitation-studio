@@ -1,20 +1,32 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ADMIN_COOKIE, verifySessionToken } from "@/lib/admin-session";
+import { getCouple, isExpired } from "@/data/custom-couples/couples";
+import { getInviteBySlug } from "@/lib/invites/requests";
 
 /**
- * Optimistic gate for /admin: no valid session cookie, straight to login.
- * Pages and server actions still check the session themselves.
+ * Couple pages are prerendered, so the expiry check must run per request:
+ * once a couple's event day is over, serve the 404 page (which sends the
+ * guest home) without a redeploy.
  */
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  if (pathname === "/admin/login") return NextResponse.next();
+  const slug = request.nextUrl.pathname.split("/")[2] ?? "";
+  // Files such as /custom-templates/floral-tile.webp are not couples.
+  if (slug.includes(".")) return NextResponse.next();
 
-  const token = request.cookies.get(ADMIN_COOKIE)?.value;
-  if (await verifySessionToken(token)) return NextResponse.next();
-
-  return NextResponse.redirect(new URL("/admin/login", request.url));
+  const couple = getCouple(slug);
+  // Hand-made couples live in code; any other slug may be an invitation
+  // approved in /admin (stored in Redis).
+  const missing = couple ? isExpired(couple) : !(await getInviteBySlug(slug).catch(() => null));
+  if (missing) {
+    // Unknown or expired: the page calls notFound() and shows the 404 page.
+    // The status is set here because loading.tsx streams before notFound().
+    return NextResponse.rewrite(
+      new URL("/custom-templates/__expired", request.url),
+      { status: 404 },
+    );
+  }
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*"],
+  matcher: "/custom-templates/:slug",
 };
