@@ -6,6 +6,7 @@ import {
   customCouples,
   getCalendarUrl,
   getCouple,
+  isExpired,
 } from "@/data/custom-couples/couples";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -46,7 +47,10 @@ const TOILE_ENGAGEMENT = {
 } as const;
 
 export function generateStaticParams() {
-  return customCouples.map((customCouple) => ({ slug: customCouple.slug }));
+  // Couples past their event day are not built; src/proxy.ts covers the rest.
+  return customCouples
+    .filter((customCouple) => !isExpired(customCouple))
+    .map((customCouple) => ({ slug: customCouple.slug }));
 }
 
 export async function generateMetadata({
@@ -54,7 +58,7 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const couple = getCouple(slug);
-  if (!couple) return { title: "Invitation" };
+  if (!couple || isExpired(couple)) return { title: "Invitation" };
 
   if (couple.template === "lace-garden") {
     const { subtitle, details } = couple.invitation;
@@ -79,7 +83,7 @@ export default async function CustomCoupleInvitationPage({
 }: PageProps) {
   const { slug } = await params;
   const couple = getCouple(slug);
-  if (!couple) notFound();
+  if (!couple || isExpired(couple)) notFound();
 
   if (couple.template === "lace-garden") {
     return (

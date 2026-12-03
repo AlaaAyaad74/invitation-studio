@@ -14,6 +14,11 @@ type CustomCoupleBase = {
   slug: string;
   /** Paid option: hide the "Made with ♡ by Invitation Studio" line. */
   hideBranding?: boolean;
+  /**
+   * When the link stops working (404, then home), ISO with offset, e.g.
+   * "2026-12-26T03:00:00+02:00". Default: midnight after the event day.
+   */
+  expiresAt?: string;
 };
 
 type CoupleNames = {
@@ -218,6 +223,35 @@ export function customCoupleEvent(couple: CustomCouple) {
 
 export function getCalendarUrl(couple: CustomCouple) {
   return googleCalendarUrl(customCoupleEvent(couple));
+}
+
+/**
+ * When the couple's link expires: `expiresAt`, or else midnight after the
+ * day the event ends, in the venue's own offset (the server runs in UTC).
+ */
+export function getExpiry(couple: CustomCouple): Date {
+  if (couple.expiresAt) return new Date(couple.expiresAt);
+  // e.g. "2026-12-25T23:00:00+02:00": the day, then the offset after the time.
+  const end = customCoupleEvent(couple).end;
+  const offset = end.slice(19) || "Z";
+  const [year, month, day] = end.slice(0, 10).split("-").map(Number);
+  // Date.UTC rolls day 32 over into the next month (and year).
+  const nextDay = new Date(Date.UTC(year, month - 1, day + 1))
+    .toISOString()
+    .slice(0, 10);
+  return new Date(`${nextDay}T00:00:00${offset}`);
+}
+
+export function isExpired(couple: CustomCouple, now = new Date()) {
+  return now.getTime() >= getExpiry(couple).getTime();
+}
+
+/** True when a /calendar/<id> belongs to a couple whose link has expired. */
+export function isCalendarIdExpired(calendarId: string, now = new Date()) {
+  const couple = customCouples.find(
+    (customCouple) => customCouple.invitation.calendarId === calendarId,
+  );
+  return couple ? isExpired(couple, now) : false;
 }
 
 export function getCouple(slug: string) {
