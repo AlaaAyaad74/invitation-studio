@@ -22,11 +22,15 @@ export type ContactOption = {
   withMessage?: (text: string) => string;
 };
 
+/**
+ * Instagram's official DM link. Unlike instagram.com/m/..., it works in every
+ * browser and hands off to the Instagram app on iOS / Android.
+ */
+export const INSTAGRAM_DM_URL = "https://ig.me/m/invitation.studio0";
+
 export const instagramContact: ContactOption = {
   channel: "instagram",
-  // Web DM link (not ig.me): logged-out visitors get Instagram's login page,
-  // which returns them to this chat after signing in.
-  href: "https://www.instagram.com/m/invitation.studio0/",
+  href: INSTAGRAM_DM_URL,
   label: "Message us on Instagram",
 };
 
