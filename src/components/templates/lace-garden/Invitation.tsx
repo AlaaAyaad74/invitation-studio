@@ -149,6 +149,22 @@ export default function Invitation({ data, guest }: InvitationProps) {
         garden={art.garden}
       />
 
+      {/* Wide screens: the misty garden and the lace heart beside the
+          invitation column, as the other custom templates do. */}
+      <aside
+        className={styles.cover}
+        style={{ backgroundImage: `url("${art.gardenMist}")` }}
+        aria-hidden="true"
+      >
+        <div className={styles.coverHeart}>
+          <Image src={art.heart} alt="" width={1059} height={1042} sizes="30rem" className={styles.heartImage} />
+          <div className={styles.coverText}>
+            <p className={styles.coverTitle}>{data.coverTitle ?? fullTitle}</p>
+            <p className={styles.coverDate}>{data.heartDate}</p>
+          </div>
+        </div>
+      </aside>
+
       <div className={styles.page} data-open="false" data-lace-content="">
         {/* Lace heart over the garden */}
         <section className={styles.hero} aria-label={data.heartTitle ?? t.saveTheDate}>
