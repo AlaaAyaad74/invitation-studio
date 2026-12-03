@@ -24,6 +24,79 @@
   box-shadow: 0 0 60px -20px rgba(70, 60, 50, 0.25);
 }
 
+/* ---------- Wide screens: panel beside the invitation ---------- */
+
+.cover {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .cover {
+    position: fixed;
+    inset: 0 480px 0 0;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: #aaa6a2;
+    background-size: cover;
+    background-position: center bottom;
+  }
+
+  .coverHeart {
+    position: relative;
+    width: min(30rem, 62vh, 80%);
+    margin-bottom: 18vh;
+    animation: heart-fade 1400ms ease 200ms both;
+  }
+
+  .coverText {
+    position: absolute;
+    inset: 24% 20% 28%;
+    display: grid;
+    place-content: center;
+    gap: 0.9rem;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  }
+
+  .coverTitle {
+    margin: 0;
+    font-family: var(--font-lace-script), cursive;
+    font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    line-height: 1;
+  }
+
+  .coverDate {
+    margin: 0;
+    font-family: var(--font-lace-display-latin, var(--font-lace-display)), serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* The invitation: a phone-width column on the right. (".frame" first:
+     these must beat the base rules further down.) */
+  .frame .page {
+    z-index: 1;
+    width: 480px;
+    max-width: none;
+    margin-right: 0;
+    margin-left: auto;
+    box-shadow: -24px 0 70px -20px rgba(60, 50, 45, 0.45);
+  }
+
+  /* The envelope cover fills only the invitation column. */
+  .frame .opener {
+    left: auto;
+    width: 480px;
+  }
+
+  .frame .openerColumn {
+    max-width: none;
+  }
+}
+
 /* ---------- Cover ---------- */
 
 .opener {
