@@ -296,7 +296,7 @@ export default function VideoCard({
           {contactCopy[lang].order}
           <span aria-hidden className="h-3 w-px bg-white/30" />
           <span className="text-gold [font-variant-numeric:lining-nums]">
-            <PriceTag item="video" lang={lang} wasClassName="text-white" />
+            <PriceTag item="video" lang={lang} />
           </span>
           <span
             aria-hidden

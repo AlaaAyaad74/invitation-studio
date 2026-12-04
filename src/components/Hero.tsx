@@ -8,7 +8,6 @@ import {
   contactCopy,
   contactLinkProps,
   startingPriceAmount,
-  startingPriceWas,
 } from "@/lib/contact";
 
 const POSTER_SRC = "/videos/hero-poster.jpg";
@@ -152,12 +151,7 @@ export default function Hero() {
               <span className="relative h-2.5 w-2.5 rounded-full bg-gold" />
             </span>
             <span>{price.pricesFrom}</span>
-            <s className="text-xs leading-none text-white/60 decoration-rose decoration-2 [font-variant-numeric:lining-nums]">
-              <span className="sr-only">{price.was} </span>
-              {startingPriceWas}
-            </s>
             <span className="price-shine font-display text-2xl leading-none font-semibold [font-variant-numeric:lining-nums]">
-              <span className="sr-only">{price.now} </span>
               {startingPriceAmount}
               <span className="ms-1 text-sm tracking-[0.18em]">{price.currency}</span>
             </span>

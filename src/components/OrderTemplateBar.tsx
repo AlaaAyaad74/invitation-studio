@@ -84,7 +84,7 @@ export default function OrderTemplateBar() {
             <p className="mt-0.5 text-[10px] tracking-[0.14em] whitespace-nowrap text-white/60 uppercase">
               {copy.price}{" "}
               <span className="text-gold [font-variant-numeric:lining-nums]">
-                <PriceTag item="template" lang={lang} wasClassName="text-white/80" />
+                <PriceTag item="template" lang={lang} />
               </span>
             </p>
           </div>
