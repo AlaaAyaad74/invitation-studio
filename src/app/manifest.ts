@@ -23,7 +23,7 @@ export default function manifest(): MetadataRoute.Manifest {
       },
       {
         src: "/logo.webp",
-        sizes: "1254x1254",
+        sizes: "899x776",
         type: "image/webp",
         purpose: "any",
       },

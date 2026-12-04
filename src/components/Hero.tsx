@@ -108,6 +108,8 @@ export default function Hero() {
         src={POSTER_SRC}
         alt=""
         aria-hidden="true"
+        // The hero poster is the LCP element: fetch it before other images.
+        fetchPriority="high"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
           playing ? "opacity-0" : "opacity-100"
         }`}
