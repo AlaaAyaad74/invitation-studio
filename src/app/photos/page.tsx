@@ -3,6 +3,7 @@ import GalleryPage from "@/components/GalleryPage";
 import PhotosGallery from "@/components/photos/PhotosGallery";
 import { photos } from "@/data/photos";
 import { getLang } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/seo";
 
 const COPY = {
   en: {
@@ -23,14 +24,12 @@ const COPY = {
   },
 } as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/photos",
   title: "Invitation Photos",
   description:
-    "Browse sample wedding and engagement invitation photos, then commission a card designed for your names, date, and details.",
-  alternates: {
-    canonical: "/photos",
-  },
-};
+    "Browse wedding and engagement invitation photos, then commission a card made for your names, date, and venue, ready for WhatsApp, print, or a save-the-date.",
+});
 
 export default async function PhotosPage() {
   const t = COPY[await getLang()];

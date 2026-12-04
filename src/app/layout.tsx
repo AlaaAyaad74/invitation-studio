@@ -9,6 +9,7 @@ import MetaPixel from "@/components/MetaPixel";
 import VisitTracker from "@/components/VisitTracker";
 import { dirOf } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n-server";
+import { DEFAULT_TITLE, OG_IMAGE } from "@/lib/seo";
 import { getSiteUrl, siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -43,7 +44,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.name} | Wedding Invitation Websites`,
+    default: DEFAULT_TITLE,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -56,14 +57,13 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
-      { url: "/logo.webp", sizes: "1254x1254", type: "image/webp" },
+      { url: "/logo.webp", sizes: "899x776", type: "image/webp" },
     ],
     shortcut: "/favicon.ico",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical: each indexable page sets its own (see pageMetadata),
+  // so a page without one never points search engines at the home page.
   robots: {
     index: true,
     follow: true,
@@ -78,32 +78,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Wedding Invitation Websites`,
+    title: DEFAULT_TITLE,
     description: siteConfig.description,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} logo`,
-        type: "image/png",
-      },
-      {
-        url: "/logo.webp",
-        width: 1254,
-        height: 1254,
-        alt: `${siteConfig.name} logo`,
-        type: "image/webp",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Wedding Invitation Websites`,
+    title: DEFAULT_TITLE,
     description: siteConfig.description,
-    images: ["/og.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -133,7 +117,6 @@ const jsonLd = {
       sameAs: [siteConfig.instagramUrl, siteConfig.tiktokUrl],
       image: `${siteUrl}/logo.webp`,
       description: siteConfig.description,
-      areaServed: "Worldwide",
       serviceType: [
         "Wedding invitation websites",
         "Invitation photos",

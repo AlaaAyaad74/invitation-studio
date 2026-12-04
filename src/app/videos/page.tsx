@@ -3,6 +3,7 @@ import GalleryPage from "@/components/GalleryPage";
 import VideosGallery from "@/components/videos/VideosGallery";
 import { videos } from "@/data/videos";
 import { getLang } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/seo";
 
 const COPY = {
   en: {
@@ -23,14 +24,12 @@ const COPY = {
   },
 } as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/videos",
   title: "Invitation Videos",
   description:
-    "Watch sample wedding invitation films. Each video stays paused until you play it, and only one plays at a time.",
-  alternates: {
-    canonical: "/videos",
-  },
-};
+    "Watch sample wedding invitation videos, then commission a short film with your names, date, and day details, ready to send on WhatsApp or share as a story.",
+});
 
 export default async function VideosPage() {
   const t = COPY[await getLang()];

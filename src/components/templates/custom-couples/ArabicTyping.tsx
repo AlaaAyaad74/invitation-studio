@@ -79,7 +79,9 @@ export default function ArabicTyping({
   onComplete,
 }: ArabicTypingProps) {
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
   const label = useMemo(() => lines.join(" "), [lines]);
   const graphemeLines = useMemo(
     () => lines.map((line) => segmentGraphemes(line)),
@@ -106,6 +108,9 @@ export default function ArabicTyping({
     let currentLine = 0;
     let currentChar = 0;
 
+    // Restart from the first letter whenever the animation (re)starts. The
+    // reset must land before the start delay, so it can't move into a timer.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLineIndex(0);
     setCharIndex(0);
     setDone(false);
