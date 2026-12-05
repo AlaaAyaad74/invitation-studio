@@ -35,6 +35,7 @@ export default async function VideosPage() {
   const t = COPY[await getLang()];
   return (
     <GalleryPage
+      path="/videos"
       eyebrow={t.kicker}
       title={t.title}
       intro={t.lead}

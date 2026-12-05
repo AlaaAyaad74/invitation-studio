@@ -1,10 +1,15 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import { contactLinkProps, ctaLabels } from "@/lib/contact";
+import { getLang } from "@/lib/i18n-server";
+import { getSiteUrl } from "@/lib/site";
 
 type GalleryPageProps = {
+  /** Indexable path, used for the breadcrumb trail. */
+  path: "/photos" | "/videos";
   eyebrow: string;
   title: string;
   intro: ReactNode;
@@ -20,7 +25,8 @@ type GalleryPageProps = {
 };
 
 /** Shared page frame for the /photos and /videos galleries. */
-export default function GalleryPage({
+export default async function GalleryPage({
+  path,
   eyebrow,
   title,
   intro,
@@ -34,10 +40,35 @@ export default function GalleryPage({
   const rose = "bg-rose/10";
   const gold = "bg-gold/15";
   const [rightGlow, leftGlow] = glow === "rose-first" ? [rose, gold] : [gold, rose];
+  const lang = await getLang();
+  const homeLabel = lang === "ar" ? "الرئيسية" : "Home";
+  const siteUrl = getSiteUrl();
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeLabel,
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: eyebrow,
+        item: `${siteUrl}${path}`,
+      },
+    ],
+  };
 
   return (
     <>
       <Header />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <main className="flex-1">
         <section className="relative overflow-hidden pt-32 pb-14 sm:pt-36 sm:pb-16">
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ivory-deep/70 via-ivory to-ivory" />
@@ -46,9 +77,19 @@ export default function GalleryPage({
 
           <div className="relative mx-auto max-w-6xl px-3 sm:px-8">
             <Reveal className="max-w-2xl">
-              <p className="text-sm tracking-[0.2em] text-rose uppercase">
-                {eyebrow}
-              </p>
+              <nav aria-label={lang === "ar" ? "مسار التنقل" : "Breadcrumb"}>
+                <ol className="flex flex-wrap items-center gap-2 text-sm tracking-[0.2em] uppercase">
+                  <li>
+                    <Link href="/" className="text-ink-muted transition hover:text-ink">
+                      {homeLabel}
+                    </Link>
+                  </li>
+                  <li aria-hidden="true" className="text-gold">
+                    /
+                  </li>
+                  <li className="text-rose">{eyebrow}</li>
+                </ol>
+              </nav>
               <h1 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
                 {title}
               </h1>

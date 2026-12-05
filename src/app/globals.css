@@ -291,6 +291,47 @@ body {
   }
 }
 
+/* Reviews strip: one copy of the cards is exactly half the track, so the
+   loop restart is invisible. Kept outside the reduced-motion block so the
+   autoplay the studio asked for still plays. */
+@keyframes review-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.review-viewport {
+  container-type: inline-size;
+}
+
+.review-slide {
+  width: 100cqw;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .review-slide {
+    width: 50cqw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .review-slide {
+    width: 33.333cqw;
+  }
+}
+
+.review-marquee {
+  animation: review-marquee 26s linear infinite;
+}
+
+.review-marquee.is-paused {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

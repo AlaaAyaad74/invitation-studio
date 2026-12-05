@@ -55,9 +55,12 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   category: "wedding invitations",
   icons: {
+    // Google only shows a favicon whose file is a square multiple of 48px.
+    // The wordmark logo is not square, so it stays out of this list.
     icon: [
-      { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
-      { url: "/logo.webp", sizes: "899x776", type: "image/webp" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
     ],
     shortcut: "/favicon.ico",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
@@ -78,6 +81,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    alternateLocale: ["ar_EG"],
     siteName: siteConfig.name,
     title: DEFAULT_TITLE,
     description: siteConfig.description,
@@ -101,22 +105,34 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
       name: siteConfig.name,
+      alternateName: "استوديو الدعوات",
       url: siteUrl,
       email: siteConfig.email,
       sameAs: [siteConfig.instagramUrl, siteConfig.tiktokUrl],
-      logo: `${siteUrl}/logo.webp`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon-512.png`,
+        width: 512,
+        height: 512,
+        caption: siteConfig.name,
+      },
       image: `${siteUrl}/og.png`,
       description: siteConfig.description,
     },
     {
       "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#service`,
       name: siteConfig.name,
       url: siteUrl,
       email: siteConfig.email,
       sameAs: [siteConfig.instagramUrl, siteConfig.tiktokUrl],
-      image: `${siteUrl}/logo.webp`,
+      image: `${siteUrl}/og.png`,
+      logo: `${siteUrl}/icon-512.png`,
       description: siteConfig.description,
+      provider: { "@id": `${siteUrl}/#organization` },
+      availableLanguage: ["English", "Arabic"],
       serviceType: [
         "Wedding invitation websites",
         "Invitation photos",
@@ -127,15 +143,13 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
       name: siteConfig.name,
+      alternateName: "استوديو الدعوات",
       url: siteUrl,
       description: siteConfig.description,
-      inLanguage: "en",
-      publisher: {
-        "@type": "Organization",
-        name: siteConfig.name,
-        logo: `${siteUrl}/logo.webp`,
-      },
+      inLanguage: ["en", "ar"],
+      publisher: { "@id": `${siteUrl}/#organization` },
     },
   ],
 };

@@ -1,9 +1,8 @@
 import StarIcon from "@/components/icons/StarIcon";
 import { Amiri } from "next/font/google";
 import Reveal from "@/components/Reveal";
-import ReviewProof from "@/components/ReviewProof";
+import ReviewSlider from "@/components/ReviewSlider";
 import { reviews } from "@/data/reviews";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { getLang } from "@/lib/i18n-server";
 
 const COPY = {
@@ -14,6 +13,10 @@ const COPY = {
     everyCouple: "From every couple",
     rated: "Rated 5 out of 5",
     sentOn: { WhatsApp: "Sent on WhatsApp", Instagram: "Sent on Instagram" },
+    prev: "Previous reviews",
+    next: "Next reviews",
+    pause: "Pause reviews",
+    play: "Play reviews",
   },
   ar: {
     kicker: "آراء العملاء",
@@ -22,6 +25,10 @@ const COPY = {
     everyCouple: "من كل العرسان",
     rated: "تقييم 5 من 5",
     sentOn: { WhatsApp: "اتبعتت على واتساب", Instagram: "اتبعتت على إنستجرام" },
+    prev: "التقييمات السابقة",
+    next: "التقييمات التالية",
+    pause: "إيقاف التقييمات",
+    play: "تشغيل التقييمات",
   },
 } as const;
 
@@ -39,13 +46,6 @@ function Stars({ className = "h-3.5 w-3.5", label }: { className?: string; label
       ))}
     </span>
   );
-}
-
-function initials(couple: string) {
-  return couple
-    .split(/&| و/)
-    .map((name) => name.trim()[0])
-    .join("&");
 }
 
 export default async function Reviews() {
@@ -86,69 +86,14 @@ export default async function Reviews() {
           </Reveal>
         </div>
 
-        {/* Swipe on phones, three equal cards from md up. */}
-        <div className="-mx-3 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-          {reviews.map((review, index) => {
-            const isWhatsApp = review.platform === "WhatsApp";
-            const PlatformIcon = isWhatsApp ? FaWhatsapp : FaInstagram;
-            const couple = lang === "ar" ? review.coupleAr : review.couple;
-
-            return (
-              <Reveal
-                key={review.id}
-                delayMs={index * 90}
-                className="w-[85%] shrink-0 snap-center sm:w-[60%] md:w-auto"
-              >
-                <figure className="relative flex h-full flex-col overflow-hidden bg-white p-6 shadow-[0_24px_50px_-32px_color-mix(in_srgb,var(--ink)_55%,transparent)] transition duration-500 hover:-translate-y-1 sm:p-7">
-                  <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rose/60 via-gold to-sage/70" />
-
-                  <div className="flex items-center justify-between">
-                    <span
-                      aria-hidden
-                      className="font-display text-7xl leading-[0.6] text-gold/50"
-                    >
-                      &ldquo;
-                    </span>
-                    <Stars label={t.rated} />
-                  </div>
-
-                  <blockquote
-                    lang="ar"
-                    dir="rtl"
-                    className={`${arabic.className} mt-5 flex-1 text-right text-2xl leading-[1.7] text-ink`}
-                  >
-                    {review.quote}
-                  </blockquote>
-
-                  <div className="mt-6">
-                    <ReviewProof couple={couple} shots={review.shots} />
-                  </div>
-
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-ivory-deep pt-5">
-                    <span
-                      aria-hidden
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-ivory font-display text-base text-ink"
-                    >
-                      {initials(couple)}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-display text-xl leading-tight text-ink sm:text-2xl">
-                        {couple}
-                      </span>
-                      <span className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-muted">
-                        <PlatformIcon
-                          aria-hidden
-                          className={`h-3.5 w-3.5 ${isWhatsApp ? "text-[#25d366]" : "text-[#e1306c]"}`}
-                        />
-                        {t.sentOn[review.platform]}
-                      </span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            );
-          })}
-        </div>
+        <ReviewSlider
+          reviews={reviews.map((review) => ({
+            ...review,
+            couple: lang === "ar" ? review.coupleAr : review.couple,
+          }))}
+          arabicClass={arabic.className}
+          copy={t}
+        />
       </div>
     </section>
   );

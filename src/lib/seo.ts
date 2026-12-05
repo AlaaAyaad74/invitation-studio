@@ -7,7 +7,7 @@ export const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: `${siteConfig.name} logo`,
+  alt: `${siteConfig.name}, wedding invitation websites`,
   type: "image/png",
 };
 
@@ -36,6 +36,7 @@ export function pageMetadata({
     openGraph: {
       type: "website",
       locale: "en_US",
+      alternateLocale: ["ar_EG"],
       url: path,
       siteName: siteConfig.name,
       title: fullTitle,

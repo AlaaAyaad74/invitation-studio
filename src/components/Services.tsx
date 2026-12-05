@@ -9,7 +9,7 @@ const COPY = {
   en: {
     kicker: "Custom services",
     title: "Made for your names, your story, your day.",
-    lead: "Beyond templates, our studio designs invitation photos, films, couple logos, bespoke invitation sites, and day-of digital pieces that feel unmistakably yours.",
+    lead: "Beyond templates, our studio designs wedding invitation photos, films, couple logos, bespoke invitation sites, and day-of digital pieces that feel unmistakably yours.",
     logoTitle: "Couple logo studio",
     logoLead: "Start with a monogram, crest, or wordmark, then carry it through your invitation site, envelopes, and thank-you notes.",
     quote: "Request a custom quote",
@@ -18,7 +18,7 @@ const COPY = {
   ar: {
     kicker: "تصميم مخصوص",
     title: "معمولة مخصوص لأساميكم وقصتكم ويومكم.",
-    lead: "غير التصميمات الجاهزة، بنعمل صور وفيديوهات دعوات، ولوجوهات للعرسان، ومواقع دعوات مخصوصة، وكل التفاصيل الديجيتال ليوم الفرح بشكل يشبهكم بالظبط.",
+    lead: "غير التصميمات الجاهزة، بنعمل صور وفيديوهات دعوات أفراح، ولوجوهات للعرسان، ومواقع دعوات مخصوصة، وكل التفاصيل الديجيتال ليوم الفرح بشكل يشبهكم بالظبط.",
     logoTitle: "لوجو العرسان",
     logoLead: "ابدأوا بالحروف الأولى أو لوجو أو توقيع مميز، وإحنا نحطه في موقع الدعوة والظروف وكروت الشكر.",
     quote: "اعرف السعر",

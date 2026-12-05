@@ -15,14 +15,14 @@ const POSTER_SRC = "/videos/hero-poster.jpg";
 const COPY = {
   en: {
     brand: "Invitation Studio",
-    title: "Invitation websites that feel like the day itself.",
+    title: "Wedding invitation websites that feel like the day itself.",
     lead: "Browse invitation websites, photos, and films, then make them yours, or let us craft a custom site with your couple logo and story.",
     templates: "View templates",
     custom: "Custom services",
   },
   ar: {
     brand: "استوديو الدعوات",
-    title: "مواقع دعوات فيها إحساس يومكم المميز.",
+    title: "مواقع دعوات أفراح فيها إحساس يومكم المميز.",
     lead: "اتفرجوا على مواقع الدعوات والصور والفيديوهات وخلّوها بتاعتكم، أو سيبونا نعملكم موقع مخصوص بلوجو وقصة تشبهكم.",
     templates: "اتفرج على التصميمات",
     custom: "تصميم مخصوص",
