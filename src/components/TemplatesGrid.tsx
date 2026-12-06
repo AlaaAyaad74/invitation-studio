@@ -30,7 +30,7 @@ export default async function TemplatesGrid() {
   // "Coming soon" designs stay in the data but are not shown publicly.
   const publicTemplates = getTemplates(lang).filter((template) => !template.comingSoon);
   return (
-    <section id="templates" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
+    <section id="templates" className="cv-auto relative overflow-hidden py-10 sm:py-14 lg:py-16">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ivory via-ivory-deep/60 to-ivory" />
       <div className="texture-grain pointer-events-none absolute inset-0 opacity-40" />
 
@@ -57,6 +57,9 @@ export default async function TemplatesGrid() {
                     alt={t.alt(template.title)}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
+                    fetchPriority="low"
+                    quality={60}
                     className="object-cover object-top transition duration-700 group-hover:scale-[1.04]"
                     wrapperClassName="absolute inset-0"
                   />

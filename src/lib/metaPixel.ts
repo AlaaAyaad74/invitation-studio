@@ -57,13 +57,13 @@ function isGuestPage() {
   return typeof window !== "undefined" && getGuestInvitation(window.location.pathname) !== null;
 }
 
-// The base code runs with strategy="afterInteractive", so an event fired
-// during the first render pass can arrive before window.fbq exists. Such calls
-// wait here and are flushed as soon as the base code has defined fbq.
+// fbevents.js loads on the first gesture or after a long delay, so an event
+// can fire before window.fbq exists. Such calls wait here and flush once the
+// stub is installed.
 const pending: Array<() => void> = [];
 let flushTimer: number | undefined;
 const FLUSH_INTERVAL_MS = 100;
-const FLUSH_GIVE_UP_MS = 10_000;
+const FLUSH_GIVE_UP_MS = 25_000;
 
 function flushWhenReady(startedAt = Date.now()) {
   if (flushTimer !== undefined) return;

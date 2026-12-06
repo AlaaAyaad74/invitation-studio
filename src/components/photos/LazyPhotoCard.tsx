@@ -47,7 +47,7 @@ export default function LazyPhotoCard({
 
   useEffect(() => {
     const node = containerRef.current;
-    if (!node) return;
+    if (!node || shouldLoad) return;
 
     const loadObserver = new IntersectionObserver(
       ([entry]) => {
@@ -56,22 +56,9 @@ export default function LazyPhotoCard({
       { rootMargin: "120px" },
     );
 
-    const revealObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        node.dataset.revealed = "true";
-        revealObserver.unobserve(node);
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-
     loadObserver.observe(node);
-    revealObserver.observe(node);
-    return () => {
-      loadObserver.disconnect();
-      revealObserver.disconnect();
-    };
-  }, []);
+    return () => loadObserver.disconnect();
+  }, [shouldLoad]);
 
   return (
     <div
@@ -94,11 +81,13 @@ export default function LazyPhotoCard({
           width={900}
           height={1200}
           sizes="(min-width: 640px) 33vw, 50vw"
-          // First row is on screen at load: fetch it right away.
-          loading={index < 4 ? "eager" : "lazy"}
-          fetchPriority={index < 2 ? "high" : "auto"}
+          // Masonry reorders cards; eager-load a wider first batch for LCP.
+          loading={index < 8 ? "eager" : "lazy"}
+          fetchPriority={index < 4 ? "high" : "auto"}
+          preload={index < 2}
+          quality={60}
           className={`w-full object-cover transition duration-300 hover:scale-105 ${
-            isLoaded
+            isLoaded || index < 2
               ? "relative h-auto opacity-100"
               : "absolute inset-0 h-full opacity-0"
           }`}

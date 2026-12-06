@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import VideosGallery from "@/components/videos/VideosGallery";
-import { videos } from "@/data/videos";
+import { DeferredVideos } from "@/components/home/DeferredGalleries";
+import { videos, type InvitationVideo } from "@/data/videos";
 import { getLang } from "@/lib/i18n-server";
 import Link from "next/link";
 
@@ -21,10 +22,48 @@ const COPY = {
 
 const previewVideos = videos.slice(0, 6);
 
-export default async function VideosPreview() {
-  const t = COPY[await getLang()];
+function VideoPosters({
+  items,
+  lang,
+}: {
+  items: InvitationVideo[];
+  lang: "en" | "ar";
+}) {
   return (
-    <section id="videos" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
+    <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-3">
+      {items.map((video) => (
+        <figure key={video.id}>
+          <div
+            className="relative overflow-hidden bg-ivory-deep"
+            style={{ aspectRatio: video.aspect }}
+          >
+            {video.poster ? (
+              <Image
+                src={video.poster}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 30vw, 50vw"
+                loading="lazy"
+                fetchPriority="low"
+                quality={60}
+                className="object-cover"
+              />
+            ) : null}
+          </div>
+          <figcaption className="mt-2 font-display text-lg leading-tight text-ink">
+            {lang === "ar" ? video.titleAr : video.title}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export default async function VideosPreview() {
+  const lang = await getLang();
+  const t = COPY[lang];
+  return (
+    <section id="videos" className="cv-auto relative overflow-hidden py-10 sm:py-14 lg:py-16">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ivory via-white/40 to-ivory" />
       <div className="pointer-events-none absolute -right-20 top-16 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
       <div className="pointer-events-none absolute -left-16 bottom-8 h-64 w-64 rounded-full bg-rose/10 blur-3xl" />
@@ -43,7 +82,10 @@ export default async function VideosPreview() {
         </Reveal>
 
         <div className="mt-12">
-          <VideosGallery videos={previewVideos} />
+          <DeferredVideos
+            videos={previewVideos}
+            fallback={<VideoPosters items={previewVideos} lang={lang} />}
+          />
         </div>
 
         <Reveal className="mt-10">

@@ -31,7 +31,7 @@ export default async function Services() {
   const t = COPY[lang];
   const services = getServices(lang);
   return (
-    <section id="services" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
+    <section id="services" className="cv-auto relative overflow-hidden py-10 sm:py-14 lg:py-16">
       <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-rose/10 blur-3xl" />
       <div className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
 

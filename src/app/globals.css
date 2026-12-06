@@ -1,4 +1,4 @@
-/* Alex Brush is self-hosted via next/font in app/layout.tsx (--font-alex-brush). */
+/* Alex Brush is self-hosted via next/font in fonts-alex.ts (Botanical/Heritage). */
 @import "tailwindcss";
 @source "../components";
 
@@ -197,11 +197,11 @@ body {
 }
 
 @keyframes image-shimmer {
-  0% {
-    background-position: 160% 0, 0 0;
+  from {
+    transform: translate3d(100%, 0, 0);
   }
-  100% {
-    background-position: -60% 0, 0 0;
+  to {
+    transform: translate3d(-100%, 0, 0);
   }
 }
 
@@ -215,20 +215,35 @@ body {
   }
 }
 
-/* Warm paper base with a soft light sweep across it. */
+/* Warm paper base. The light sweep is a transformed layer so it stays on the
+   compositor instead of repainting background-position. */
 .image-skeleton {
+  overflow: hidden;
   background-color: #e9e0d4;
-  background-image:
-    linear-gradient(
-      100deg,
-      transparent 30%,
-      rgb(255 255 255 / 0.55) 50%,
-      transparent 70%
-    ),
-    linear-gradient(160deg, #efe7dc 0%, #e4d8c9 60%, #ddd0bf 100%);
-  background-size: 250% 100%, 100% 100%;
-  background-repeat: no-repeat;
+  background-image: linear-gradient(160deg, #efe7dc 0%, #e4d8c9 60%, #ddd0bf 100%);
+}
+
+.image-skeleton:where(:not(.absolute)) {
+  position: relative;
+}
+
+.image-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 70%
+  );
   animation: image-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Homepage blocks under the hero. Layout waits until a block nears the viewport. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 /* The logo is transparent gold: a soft gold glow instead of a grey box. */
@@ -245,6 +260,10 @@ body {
   animation: skeleton-breathe 1.4s ease-in-out infinite;
 }
 
+.image-skeleton.logo-skeleton::after {
+  content: none;
+}
+
 .texture-grain {
   background-image: radial-gradient(
     circle at 1px 1px,
@@ -254,32 +273,27 @@ body {
   background-size: 18px 18px;
 }
 
+/* Default: visible without JS. Browsers with view timelines animate on scroll. */
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.8s ease-out,
-    transform 0.8s ease-out;
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal[data-revealed="true"] {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
+@supports (animation-timeline: view()) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fade-up 0.8s ease-out both;
+    animation-delay: var(--reveal-delay, 0ms);
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Gallery cards stay visible from first paint so masonry LCP is not delayed. */
 .photo-reveal {
-  opacity: 0;
-  transform: translateY(32px) scale(0.96);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.photo-reveal[data-revealed="true"] {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: none;
 }
 
 /* Hide WebKit's own controls on videos that draw their own play button. */
@@ -358,7 +372,8 @@ body {
     display: none;
   }
 
-  .image-skeleton {
+  .image-skeleton,
+  .image-skeleton::after {
     animation: none;
   }
 }

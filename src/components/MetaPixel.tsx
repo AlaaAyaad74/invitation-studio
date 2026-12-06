@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { templates } from "@/data/templates";
@@ -69,6 +68,25 @@ function onDocumentClick(event: MouseEvent) {
   if (leadService) trackLead(leadService);
 }
 
+const PIXEL_SRC = "https://connect.facebook.net/en_US/fbevents.js";
+const PIXEL_DELAY_MS = 20000;
+
+/** Queue events without downloading fbevents.js. The library drains this queue. */
+function ensureStub() {
+  if (typeof window.fbq === "function") return;
+  const fbq = function (this: unknown) {
+    const queued = fbq as NonNullable<Window["fbq"]>;
+    if (queued.callMethod) queued.callMethod.apply(queued, arguments as unknown as unknown[]);
+    else queued.queue?.push(arguments);
+  } as NonNullable<Window["fbq"]>;
+  fbq.queue = [];
+  fbq.loaded = true;
+  fbq.version = "2.0";
+  fbq.push = fbq;
+  window.fbq = fbq;
+  window._fbq = fbq;
+}
+
 function MetaPixelTracker() {
   const pathname = usePathname();
 
@@ -94,23 +112,45 @@ function MetaPixelTracker() {
   return null;
 }
 
+/** Loads fbevents.js on the first gesture, or after a long quiet period. */
+function PixelLoader({ pixelId }: { pixelId: string }) {
+  useEffect(() => {
+    ensureStub();
+
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      ensureStub();
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = PIXEL_SRC;
+      document.body.appendChild(script);
+      window.fbq?.("init", pixelId);
+      window.fbq?.("track", "PageView");
+    };
+
+    const events = ["pointerdown", "keydown", "scroll"] as const;
+    for (const event of events) {
+      window.addEventListener(event, start, { once: true, passive: true });
+    }
+    const timer = window.setTimeout(start, PIXEL_DELAY_MS);
+    return () => {
+      window.clearTimeout(timer);
+      for (const event of events) window.removeEventListener(event, start);
+    };
+  }, [pixelId]);
+
+  return null;
+}
+
 /** Meta Pixel base code plus SPA tracking. Renders nothing without a pixel ID. */
 export default function MetaPixel() {
   if (!isMetaPixelEnabled) return null;
 
-  const pixelId = JSON.stringify(META_PIXEL_ID);
-
   return (
     <>
-      <Script id="meta-pixel" strategy="afterInteractive">
-        {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', ${pixelId});
-fbq('track', 'PageView');`}
-      </Script>
+      <PixelLoader pixelId={META_PIXEL_ID} />
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

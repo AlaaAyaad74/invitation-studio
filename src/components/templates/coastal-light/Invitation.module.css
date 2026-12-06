@@ -1,15 +1,37 @@
 /* Slower, softer reveal for this template. Kept as plain CSS: it has to
-   out-rank the global .reveal rule, which a layered utility cannot. */
+   out-rank the global .reveal rule, which a layered utility cannot.
+   Uses view() timelines (same as globals) — Reveal no longer sets data-revealed. */
 .revealScope :global(.reveal) {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.revealScope :global(.reveal[data-revealed="true"]) {
   opacity: 1;
   transform: none;
+}
+
+@supports (animation-timeline: view()) {
+  .revealScope :global(.reveal) {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: coastal-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@keyframes coastal-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealScope :global(.reveal) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }

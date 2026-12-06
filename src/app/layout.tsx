@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Alex_Brush, Cormorant_Garamond, Figtree, Great_Vibes } from "next/font/google";
-import { arabicFontStyle, arabicFontVariables } from "@/app/fonts-ar";
+import type { CSSProperties } from "react";
+import { Cormorant_Garamond, Figtree, Great_Vibes } from "next/font/google";
+import DeferredMetrics from "@/components/DeferredMetrics";
 import DevtoolsGuard from "@/components/DevtoolsGuard";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import MetaPixel from "@/components/MetaPixel";
@@ -16,26 +15,25 @@ import "./globals.css";
 const figtree = Figtree({
   variable: "--font-figtree",
   subsets: ["latin"],
+  display: "swap",
 });
 
+// One weight, preloaded. Heavier cuts were extra files on the first load;
+// the browser synthesizes medium and bold from this face.
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400",
+  display: "swap",
 });
 
+// Used under the hero (TrustStrip) and on a few templates. Do not preload it:
+// a script face is large and must not sit ahead of the display face.
 const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
   subsets: ["latin"],
   weight: "400",
-});
-
-// Self-hosted (was a render-blocking Google Fonts @import). Only the Botanical
-// and Heritage templates use it, so it is not preloaded on every page.
-const alexBrush = Alex_Brush({
-  variable: "--font-alex-brush",
-  subsets: ["latin"],
-  weight: "400",
+  display: "swap",
   preload: false,
 });
 
@@ -161,20 +159,39 @@ export default async function RootLayout({
 }>) {
   const lang = await getLang();
 
+  // Arabic partner fonts are only registered when the locale needs them. A
+  // static import would HTTP Link-preload every weight on English pages too.
+  let arabicClass = "";
+  let arabicStyle: CSSProperties | undefined;
+  if (lang === "ar") {
+    const { arabicFontStyle, arabicFontVariables } = await import("@/app/fonts-ar");
+    arabicClass = arabicFontVariables;
+    arabicStyle = arabicFontStyle(lang, {
+      "--font-figtree": ["sans", figtree],
+      "--font-cormorant": ["serif", cormorant],
+      "--font-great-vibes": ["script", greatVibes],
+    });
+  }
+
   return (
     <html
       lang={lang}
       dir={dirOf(lang)}
       data-scroll-behavior="smooth"
-      className={`${figtree.variable} ${cormorant.variable} ${greatVibes.variable} ${alexBrush.variable} ${arabicFontVariables} h-full antialiased`}
-      style={arabicFontStyle(lang, {
-        "--font-figtree": ["sans", figtree],
-        "--font-cormorant": ["serif", cormorant],
-        "--font-great-vibes": ["script", greatVibes],
-        "--font-alex-brush": ["script", alexBrush],
-      })}
+      className={`${figtree.variable} ${cormorant.variable} ${greatVibes.variable} ${arabicClass} h-full antialiased`}
+      style={arabicStyle}
       suppressHydrationWarning
     >
+      <head>
+        {/* Early LCP still for the marketing home hero (safe on other routes: 51KB). */}
+        <link
+          rel="preload"
+          as="image"
+          href="/videos/hero-poster.webp"
+          type="image/webp"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -183,9 +200,8 @@ export default async function RootLayout({
         <LangProvider lang={lang}>{children}</LangProvider>
         <VisitTracker />
         <DevtoolsGuard />
-        <Analytics />
-        {/* Real-visitor load timings (Core Web Vitals) in the Vercel dashboard. */}
-        <SpeedInsights />
+        {/* Analytics / Speed Insights after idle so they stay off LCP/INP. */}
+        <DeferredMetrics />
         {/* Meta Pixel for Instagram ads; off unless NEXT_PUBLIC_META_PIXEL_ID is set. */}
         <MetaPixel />
       </body>

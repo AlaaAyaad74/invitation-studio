@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/i18n/LangProvider";
 import { siteConfig } from "@/lib/site";
@@ -9,8 +10,7 @@ import {
   contactLinkProps,
   startingPriceAmount,
 } from "@/lib/contact";
-
-const POSTER_SRC = "/videos/hero-poster.jpg";
+import { HERO_POSTER_SRC } from "@/lib/hero";
 
 const COPY = {
   en: {
@@ -35,13 +35,17 @@ export default function Hero() {
   const price = contactCopy[lang];
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  // The poster carries the hero until the page has loaded; on Save-Data or
-  // slow connections the 7 MB film is skipped entirely.
-  const loadVideo = useDeferredVideo({ skipOnSlowNetwork: true });
+  // Poster only until the visitor scrolls or taps, or 10s pass. Save-Data
+  // and slow connections never fetch the film.
+  const loadVideo = useDeferredVideo({
+    skipOnSlowNetwork: true,
+    afterLoadMs: 10000,
+    onInteraction: true,
+  });
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !loadVideo) return;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -77,7 +81,7 @@ export default function Hero() {
       window.removeEventListener("pageshow", tryPlay);
       window.removeEventListener("touchstart", tryPlay);
     };
-  }, []);
+  }, [loadVideo]);
 
   const reveal = () => {
     const video = videoRef.current;
@@ -93,23 +97,26 @@ export default function Hero() {
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
-        poster={POSTER_SRC}
+        // No poster= — the Image below is the LCP still. A video poster would
+        // fetch the same WebP a second time.
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload={loadVideo ? "auto" : "none"}
         src={loadVideo ? "/videos/hero-video.mp4" : undefined}
         onPlaying={reveal}
         onTimeUpdate={reveal}
       />
-      <img
-        src={POSTER_SRC}
+      <Image
+        src={HERO_POSTER_SRC}
         alt=""
         aria-hidden="true"
-        // The hero poster is the LCP element: fetch it before other images.
-        fetchPriority="high"
-        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+        fill
+        // Same URL as react-dom preload() in page.tsx — do not send through /_next/image.
+        unoptimized
+        sizes="100vw"
+        className={`pointer-events-none object-cover transition-opacity duration-700 ${
           playing ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -118,14 +125,14 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_32%,color-mix(in_srgb,var(--ink)_28%,transparent)_100%)]" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-3 pb-16 pt-32 sm:px-8 sm:pb-24">
-        <p className="animate-fade-up font-display text-4xl leading-[0.95] tracking-[0.04em] text-white sm:text-6xl md:text-7xl">
+        <p className="font-display text-4xl leading-[0.95] font-normal tracking-[0.04em] text-white sm:text-6xl md:text-7xl">
           {t.brand}
         </p>
-        <h1 className="animate-fade-up delay-1 mt-5 max-w-xl font-display text-2xl leading-snug text-white/95 sm:text-3xl md:text-4xl">
+        <h1 className="mt-5 max-w-xl font-display text-2xl leading-snug font-normal text-white/95 sm:text-3xl md:text-4xl">
           <span className="sr-only">{lang === "ar" ? t.brand : siteConfig.name}. </span>
           {t.title}
         </h1>
-        <p className="animate-fade-up delay-2 mt-4 max-w-md text-base leading-relaxed text-white/80 sm:text-lg">
+        <p className="mt-4 max-w-md text-base leading-relaxed text-white/80 sm:text-lg">
           {t.lead}
         </p>
         <div className="animate-fade-up delay-3 mt-8 flex flex-wrap gap-3">

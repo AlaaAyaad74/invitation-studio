@@ -1,8 +1,7 @@
 import StarIcon from "@/components/icons/StarIcon";
-import { Amiri } from "next/font/google";
 import Reveal from "@/components/Reveal";
-import ReviewSlider from "@/components/ReviewSlider";
-import { reviews } from "@/data/reviews";
+import { DeferredReviews } from "@/components/home/DeferredGalleries";
+import { reviews, type Review } from "@/data/reviews";
 import { getLang } from "@/lib/i18n-server";
 
 const COPY = {
@@ -32,11 +31,20 @@ const COPY = {
   },
 } as const;
 
-const arabic = Amiri({
-  subsets: ["arabic"],
-  weight: "400",
-  display: "swap",
-});
+function ReviewQuotes({ items }: { items: Review[] }) {
+  return (
+    <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((review) => (
+        <li key={review.id} className="border border-ivory-deep bg-white px-5 py-6">
+          <p className="font-display text-2xl leading-snug text-ink" dir="rtl">
+            {review.quote}
+          </p>
+          <p className="mt-4 text-sm tracking-wide text-ink-muted">{review.couple}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function Stars({ className = "h-3.5 w-3.5", label }: { className?: string; label: string }) {
   return (
@@ -51,9 +59,13 @@ function Stars({ className = "h-3.5 w-3.5", label }: { className?: string; label
 export default async function Reviews() {
   const lang = await getLang();
   const t = COPY[lang];
+  const localized = reviews.map((review) => ({
+    ...review,
+    couple: lang === "ar" ? review.coupleAr : review.couple,
+  }));
 
   return (
-    <section id="reviews" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
+    <section id="reviews" className="cv-auto relative overflow-hidden py-10 sm:py-14 lg:py-16">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ivory via-ivory-deep/60 to-ivory" />
       <div className="texture-grain pointer-events-none absolute inset-0 opacity-40" />
       <div className="pointer-events-none absolute -left-20 top-16 h-72 w-72 rounded-full bg-rose/10 blur-3xl" />
@@ -86,13 +98,11 @@ export default async function Reviews() {
           </Reveal>
         </div>
 
-        <ReviewSlider
-          reviews={reviews.map((review) => ({
-            ...review,
-            couple: lang === "ar" ? review.coupleAr : review.couple,
-          }))}
-          arabicClass={arabic.className}
+        <DeferredReviews
+          reviews={localized}
+          arabicClass="font-display"
           copy={t}
+          fallback={<ReviewQuotes items={localized} />}
         />
       </div>
     </section>
