@@ -273,21 +273,21 @@ body {
   background-size: 18px 18px;
 }
 
-/* Default: visible without JS. Browsers with view timelines animate on scroll. */
+/* Scroll reveal: IntersectionObserver sets data-revealed (see Reveal.tsx).
+   Avoid CSS view() timelines here — they can stick at opacity 0 on mobile
+   when paired with content-visibility: auto. */
 .reveal {
-  opacity: 1;
-  transform: none;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-@supports (animation-timeline: view()) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    animation: fade-up 0.8s ease-out both;
-    animation-delay: var(--reveal-delay, 0ms);
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
+.reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
 }
 
 /* Gallery cards stay visible from first paint so masonry LCP is not delayed. */
