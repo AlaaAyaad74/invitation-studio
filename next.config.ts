@@ -53,7 +53,7 @@ const nextConfig: NextConfig = {
       { source: "/reviews/:path*", headers: longCache },
       {
         source:
-          "/:folder(botanical|elegant|coastal-light|heritage-script|desert-bloom|moonlit-gate|minimal|couples|custom-templates)/:path*",
+          "/:folder(botanical|elegant|coastal-light|heritage-script|desert-bloom|moonlit-gate|lace-garden|minimal|couples|custom-templates)/:path*",
         headers: longCache,
       },
       { source: "/logo.webp", headers: longCache },

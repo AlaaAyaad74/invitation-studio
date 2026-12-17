@@ -5,6 +5,7 @@ import { customCoupleEvent, customCouples } from "@/data/custom-couples/couples"
 import { desertBloomEvent, desertBloomInvitations } from "@/data/desert-bloom";
 import { elegantInvitations } from "@/data/elegant";
 import { heritageEvent, heritageInvitations } from "@/data/heritage-script";
+import { laceGardenEvent, laceGardenInvitations } from "@/data/lace-garden";
 import { moonlitGateEvent, moonlitGateInvitations } from "@/data/moonlit-gate";
 import { LANGS } from "@/lib/i18n";
 import { eventFromInvite, type CalendarEvent } from "@/lib/calendar";
@@ -22,6 +23,7 @@ const allEvents: CalendarEvent[] = [
     heritageEvent(heritageInvitations[lang]),
     desertBloomEvent(desertBloomInvitations[lang]),
     moonlitGateEvent(moonlitGateInvitations[lang]),
+    laceGardenEvent(laceGardenInvitations[lang]),
   ]),
   ...couples.map((couple) => eventFromInvite(couple.calendarId, couple)),
   ...customCouples.map(customCoupleEvent),
