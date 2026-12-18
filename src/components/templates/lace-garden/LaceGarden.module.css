@@ -254,8 +254,9 @@
 
 .openerHint:lang(ar),
 .openerHint:dir(rtl) {
-  font-family: var(--font-lace-arabic), var(--font-lace-text), sans-serif;
+  font-family: var(--font-lace-arabic-text), var(--font-lace-text), sans-serif;
   font-weight: 400;
+  letter-spacing: 0;
 }
 
 /* ---------- Lace heart ---------- */
@@ -572,19 +573,18 @@
 }
 
 .cardMain {
-  max-width: 80cqw;
-  margin-top: 5cqw;
-  font-family: var(--font-lace-display), serif;
-  font-size: 19cqw;
-  line-height: 0.92;
-  text-transform: uppercase;
+  max-width: 92cqw;
+  margin-top: 1cqw;
+  font-family: var(--font-lace-script), cursive;
+  font-size: 16cqw;
+  font-weight: 400;
+  line-height: 1.15;
+  text-transform: none;
 }
 
 .cardMain:lang(ar) {
   font-size: 15cqw;
-  font-weight: 400;
   line-height: 1.35;
-  text-transform: none;
 }
 
 .cardSubtitle {

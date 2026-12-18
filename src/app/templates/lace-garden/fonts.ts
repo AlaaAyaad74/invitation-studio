@@ -25,11 +25,12 @@ const text = Tenor_Sans({
   weight: "400",
 });
 
-/** Light Arabic for the body copy. The calligraphy face is for titles. */
+/** Light Arabic for body copy and the short hint. Calligraphy stays on the names. */
 const arabicText = Tajawal({
+  variable: "--font-lace-arabic-text",
   subsets: ["arabic"],
   display: "swap",
-  weight: "300",
+  weight: ["300", "400"],
   adjustFontFallback: false,
   preload: false,
 });
@@ -47,7 +48,7 @@ const khatSulas = localFont({
   preload: false,
 });
 
-export const laceGardenFontClasses = `${script.variable} ${display.variable} ${text.variable} ${khatSulas.variable}`;
+export const laceGardenFontClasses = `${script.variable} ${display.variable} ${text.variable} ${arabicText.variable} ${khatSulas.variable}`;
 
 /** Family name only, so digits and Latin letters fall through to the Latin font. */
 function arabicOnly(font: { style: { fontFamily: string } }) {
