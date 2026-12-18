@@ -187,7 +187,7 @@ const arabicTemplates: Record<
     title: "جنينة الدانتيل",
     style: "دانتيل",
     description: "ظرف دانتيل بيتفتح على جنينة مائية، وقلب بيحمل الميعاد.",
-    image: "/lace-garden/lace-garden-cover-ar.webp",
+    image: "/lace-garden/lace-garden-cover-ar-2.webp",
   },
   "atelier-rose": {
     title: "لمسة روز",

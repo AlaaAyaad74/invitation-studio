@@ -36,7 +36,7 @@ export const laceGardenInvitation: LaceGardenInvitation = {
 export const laceGardenInvitationAr: LaceGardenInvitation = {
   lang: "ar",
   calendarId: "lace-garden-ar",
-  title: { script: "ليلى", main: "ويوسف" },
+  title: { script: "ليلى", main: "يوسف" },
   heartDate: "18.09.2027",
   subtitle: "تعالوا الجنينة نحتفل ببداية حياتنا سوا.",
   details: {
