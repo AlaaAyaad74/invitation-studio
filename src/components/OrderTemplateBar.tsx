@@ -9,7 +9,7 @@ import { useLang } from "@/components/i18n/LangProvider";
 import OrderButton, { channelIcons } from "@/components/OrderButton";
 import { getTemplates, templates } from "@/data/templates";
 import { contactCopy, formatPrice, primaryContact } from "@/lib/contact";
-import { isInviteTemplate } from "@/lib/invites/schema";
+import { canCreateInvite } from "@/lib/invites/schema";
 
 const CREATE = {
   en: { label: "Create yours", hint: "Add your names, date and photos" },
@@ -82,7 +82,7 @@ export default function OrderTemplateBar() {
         aria-hidden={!visible}
         inert={!visible}
       >
-        {isInviteTemplate(createId) ? (
+        {canCreateInvite(createId) ? (
           <Link
             href={`/create/${createId}`}
             title={create.hint}

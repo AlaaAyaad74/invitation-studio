@@ -18,6 +18,21 @@ export function isInviteTemplate(value: unknown): value is InviteTemplate {
   );
 }
 
+/**
+ * Templates whose hero video has the couple's names baked in, so each couple
+ * needs a new video. They stay in INVITE_TEMPLATES so existing requests and
+ * admin edits keep working, but customers are not offered self-service.
+ */
+const NAMED_VIDEO_TEMPLATES: readonly InviteTemplate[] = [
+  "coastal-light",
+  "desert-bloom",
+];
+
+/** True when visitors should see a button to create this template themselves. */
+export function canCreateInvite(value: unknown): value is InviteTemplate {
+  return isInviteTemplate(value) && !NAMED_VIDEO_TEMPLATES.includes(value);
+}
+
 export const MAX_PHOTOS = 10;
 export const MAX_YEARS_AHEAD = 3;
 
