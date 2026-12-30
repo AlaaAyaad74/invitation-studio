@@ -54,7 +54,6 @@ const COPY = {
     title: "Title",
     detail: "Detail (optional)",
     rsvp: "RSVP",
-    whatsapp: "WhatsApp number for RSVPs",
     deadline: "Reply-by line (optional), e.g. Kindly reply before 1 May",
     media: "Photos & music",
     photos: `Photos (up to ${MAX_PHOTOS}, JPG / PNG / WebP, 8 MB each)`,
@@ -67,6 +66,7 @@ const COPY = {
     name: "Your name",
     email: "Email",
     phone: "Phone / WhatsApp",
+    phoneHint: "Guests' RSVPs will reach you on WhatsApp at this number.",
     notes: "Anything else we should know? (optional)",
     submit: "Go to payment",
     sending: "Opening…",
@@ -113,7 +113,6 @@ const COPY = {
     title: "العنوان",
     detail: "تفاصيل (اختياري)",
     rsvp: "تأكيد الحضور",
-    whatsapp: "رقم واتساب لتأكيد الحضور",
     deadline: "جملة آخر ميعاد للتأكيد (اختياري)",
     media: "الصور والموسيقى",
     photos: `الصور (لحد ${MAX_PHOTOS}، JPG / PNG / WebP، 8 ميجا للصورة)`,
@@ -126,6 +125,7 @@ const COPY = {
     name: "اسمك",
     email: "الإيميل",
     phone: "الموبايل / واتساب",
+    phoneHint: "تأكيد حضور الضيوف هيوصلك واتساب على الرقم ده.",
     notes: "عايز تقولنا حاجة تانية؟ (اختياري)",
     submit: "اذهب للدفع",
     sending: "لحظة…",
@@ -158,7 +158,6 @@ const FIELD_NAMES: Record<string, Words> = {
   intro: { ar: "جملة البداية", en: "the opening line" },
   tagline: { ar: "جملة الدعوة", en: "the invitation line" },
   message: { ar: "الرسالة", en: "the message" },
-  "rsvp.whatsapp": { ar: "رقم واتساب التأكيد", en: "the RSVP WhatsApp number" },
   "rsvp.deadline": { ar: "جملة آخر ميعاد للتأكيد", en: "the RSVP deadline" },
   "contact.name": { ar: "اسمك", en: "your name" },
   "contact.email": { ar: "الإيميل", en: "your email" },
@@ -211,7 +210,7 @@ function errorText(path: string, code: string, value: string, lang: Lang): strin
   const [kind, n] = code.split(":");
   const name = fieldName(path)[lang];
   const ar = lang === "ar";
-  const isPhone = path === "rsvp.whatsapp" || path === "contact.phone";
+  const isPhone = path === "contact.phone";
   switch (kind) {
     case "required":
       if (path === "date" || path.endsWith("Time")) return ar ? `اختار ${name}.` : `Pick ${name}.`;
@@ -349,7 +348,7 @@ export default function CreateForm({ template }: { template: InviteTemplate }) {
   }
 
   /** Flag + country code picker (Egypt by default) and the local number. */
-  function phoneField(path: string, label: string, autoComplete?: string) {
+  function phoneField(path: string, label: string, autoComplete?: string, hint?: string) {
     const error = errors[path];
     return (
       <div className="block text-sm text-ink-muted">
@@ -362,6 +361,7 @@ export default function CreateForm({ template }: { template: InviteTemplate }) {
           inputClassName={input}
           autoComplete={autoComplete}
         />
+        {hint ? <span className="mt-1 block text-xs text-ink-muted/80">{hint}</span> : null}
         {error ? <span className="mt-1 block text-xs font-medium text-red-600">{errorText(path, error, get(path), siteLang)}</span> : null}
       </div>
     );
@@ -599,10 +599,7 @@ export default function CreateForm({ template }: { template: InviteTemplate }) {
       </Section>
 
       <Section title={t.rsvp}>
-        <Grid>
-          {phoneField("rsvp.whatsapp", t.whatsapp)}
-          {field("rsvp.deadline", t.deadline, { maxLength: 80 })}
-        </Grid>
+        {field("rsvp.deadline", t.deadline, { maxLength: 80 })}
       </Section>
 
       <Section title={t.media}>
@@ -728,7 +725,7 @@ export default function CreateForm({ template }: { template: InviteTemplate }) {
         <Grid>
           {field("contact.name", t.name, { required: true, maxLength: 80, autoComplete: "name" })}
           {field("contact.email", t.email, { type: "email", required: true, dir: "ltr", autoComplete: "email" })}
-          {phoneField("contact.phone", t.phone, "tel")}
+          {phoneField("contact.phone", t.phone, "tel", t.phoneHint)}
         </Grid>
         <label className="block text-sm text-ink-muted">
           {t.notes}

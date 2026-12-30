@@ -43,6 +43,8 @@ function validate(input: unknown): { ok: true; form: InviteForm } | Failure {
     const fields: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
       const key = issue.path.join(".");
+      // The RSVP number copies contact.phone, which already reports the error.
+      if (key === "rsvp.whatsapp") continue;
       fields[key] ??= issueCode(input, issue);
     }
     return { ok: false, error: "Please check the highlighted fields.", fields };
@@ -55,9 +57,19 @@ function validate(input: unknown): { ok: true; form: InviteForm } | Failure {
   return { ok: true, form };
 }
 
+/** The form asks for one number: guest RSVPs go to the customer's phone. */
+function withRsvpNumber(input: unknown): unknown {
+  if (!input || typeof input !== "object") return input;
+  const rsvp = valueAt(input, ["rsvp"]);
+  return {
+    ...input,
+    rsvp: { ...(rsvp && typeof rsvp === "object" ? rsvp : {}), whatsapp: valueAt(input, ["contact", "phone"]) },
+  };
+}
+
 /** Saves the unsent form for an hour and returns its preview id. */
 export async function previewInvite(input: unknown): Promise<PreviewResult> {
-  const result = validate(input);
+  const result = validate(withRsvpNumber(input));
   if (!result.ok) return result;
   if (!(await underLimit("preview"))) {
     return { ok: false, error: "Too many previews. Please try again later." };
