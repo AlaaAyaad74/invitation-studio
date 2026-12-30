@@ -1,8 +1,6 @@
 import { Cormorant_Garamond, Jost, Parisienne } from "next/font/google";
-import type { ReactNode } from "react";
 import { arabicFontStyle } from "@/app/fonts-ar";
-import { getLang } from "@/lib/i18n-server";
-import theme from "./theme.module.css";
+import type { Lang } from "@/lib/i18n";
 
 const script = Parisienne({
   variable: "--font-db-script",
@@ -26,19 +24,12 @@ const sans = Jost({
   weight: ["300", "400", "500"],
 });
 
-export default async function DesertBloomLayout({ children }: { children: ReactNode }) {
-  const style = arabicFontStyle(await getLang(), {
+export const desertBloomFontClasses = `${script.variable} ${serif.variable} ${sans.variable}`;
+
+export function desertBloomFontStyle(lang: Lang) {
+  return arabicFontStyle(lang, {
     "--font-db-script": ["script", script],
     "--font-db-serif": ["serif", serif],
     "--font-db-sans": ["sans", sans],
   });
-
-  return (
-    <div
-      className={`${script.variable} ${serif.variable} ${sans.variable} ${theme.theme} min-h-full`}
-      style={style}
-    >
-      {children}
-    </div>
-  );
 }

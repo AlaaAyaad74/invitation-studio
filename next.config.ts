@@ -17,6 +17,9 @@ const securityHeaders = [
   },
 ];
 
+/** Cloudinary cloud name (the part after "@" in CLOUDINARY_URL); not a secret. */
+const cloudName = "qiyo8he6";
+
 const longCache = [
   {
     key: "Cache-Control",
@@ -35,6 +38,14 @@ const nextConfig: NextConfig = {
     qualities: [60, 75, 85],
     // Optimized images are content-addressed by query; cache them longer on the CDN.
     minimumCacheTTL: 2678400,
+    // Customer photos uploaded through /create live in Cloudinary.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: `/${cloudName}/image/upload/**`,
+      },
+    ],
   },
   compiler: {
     // Strip console.log/info/debug from production bundles; keep errors.
@@ -46,6 +57,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // The /create form shows its preview in a frame; only this site may frame it.
+      {
+        source: "/create/preview/:id",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+        ],
+      },
       // Public media: long cache. (/_next/static already gets immutable caching from Next.)
       { source: "/videos/:path*", headers: longCache },
       { source: "/templates/:path*", headers: longCache },
@@ -53,9 +72,12 @@ const nextConfig: NextConfig = {
       { source: "/reviews/:path*", headers: longCache },
       {
         source:
-          "/:folder(botanical|elegant|coastal-light|heritage-script|desert-bloom|moonlit-gate|lace-garden|minimal|couples|custom-templates)/:path*",
+          "/:folder(botanical|elegant|coastal-light|heritage-script|desert-bloom|moonlit-gate|lace-garden|minimal|couples)/:path*",
         headers: longCache,
       },
+      // Media files only: /custom-templates/<slug> pages come from Redis and
+      // must show admin edits, so they keep Next's own caching.
+      { source: "/custom-templates/:file(.*\\..*)", headers: longCache },
       { source: "/logo.webp", headers: longCache },
       { source: "/icon-:size(\\d+).png", headers: longCache },
       { source: "/apple-touch-icon.png", headers: longCache },

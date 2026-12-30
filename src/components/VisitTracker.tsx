@@ -10,6 +10,8 @@ export default function VisitTracker() {
     if (typeof navigator !== "undefined" && "webdriver" in navigator && navigator.webdriver) {
       return;
     }
+    // The owner's dashboard is not site traffic.
+    if (pathname.startsWith("/admin")) return;
 
     let cancelled = false;
     const send = () => {

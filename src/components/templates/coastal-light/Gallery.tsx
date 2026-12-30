@@ -183,6 +183,8 @@ export default function Gallery({ data }: { data: CoastalLightInvitation }) {
   const clusterRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Photo | null>(null);
+  // Six puzzle pieces; with fewer photos (customer uploads) they repeat.
+  const photoFor = (piece: Piece) => data.gallery[piece.photo % data.gallery.length];
 
   useEffect(() => {
     const cluster = clusterRef.current;
@@ -272,14 +274,14 @@ export default function Gallery({ data }: { data: CoastalLightInvitation }) {
                 type="button"
                 className={styles.photo}
                 style={{ clipPath: `url(#coastal-${piece.key})` }}
-                aria-label={common.openPhoto(data.gallery[piece.photo].alt)}
-                onClick={() => setActive(data.gallery[piece.photo])}
+                aria-label={common.openPhoto(photoFor(piece).alt)}
+                onClick={() => setActive(photoFor(piece))}
               >
                 <ImageWithSkeleton
                   // Optimized and resized for the 480px invitation column.
                   fill
                   sizes="(min-width: 480px) 480px, 100vw"
-                  src={data.gallery[piece.photo].src}
+                  src={photoFor(piece).src}
                   alt=""
                   draggable={false}
                   className="size-full object-cover"

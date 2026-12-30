@@ -5,7 +5,7 @@ import Gallery from "@/components/templates/elegant/Gallery";
 import Journey from "@/components/templates/elegant/Journey";
 import VideoCover from "@/components/templates/elegant/VideoCover";
 import MusicPlayer from "@/components/templates/MusicPlayer";
-import StudioCredit from "@/components/templates/StudioCredit";
+import StudioCredit, { type GuestBranding } from "@/components/templates/StudioCredit";
 import { getWhatsAppUrl, type ElegantInvitation } from "@/data/elegant";
 import { templateCopy } from "@/data/template-copy";
 import Image from "next/image";
@@ -15,7 +15,14 @@ const COPY = {
   ar: { rsvp: "أكد حضورك", title: "احجزوا مكانكم في جنينتنا" },
 } as const;
 
-export default function Invitation({ data }: { data: ElegantInvitation }) {
+export default function Invitation({
+  data,
+  guest,
+}: {
+  data: ElegantInvitation;
+  /** Only on a couple's live invitation. */
+  guest?: GuestBranding;
+}) {
   const whatsappUrl = getWhatsAppUrl(data);
   const t = COPY[data.lang];
   const common = templateCopy(data.lang);
@@ -91,7 +98,7 @@ export default function Invitation({ data }: { data: ElegantInvitation }) {
           </Reveal>
         </section>
 
-        <StudioCredit className="px-5 pt-6 pb-7 text-center text-[0.62rem] tracking-[0.26em] text-e-muted uppercase" />
+        <StudioCredit guest={guest} className="px-5 pt-6 pb-7 text-center text-[0.62rem] tracking-[0.26em] text-e-muted uppercase" />
       </div>
 
       <MusicPlayer src={data.music} />

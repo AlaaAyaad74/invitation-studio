@@ -114,7 +114,7 @@ export const botanicalInvitationAr: BotanicalContent = {
   music: botanicalInvitation.music,
   rsvp: {
     whatsapp: botanicalInvitation.rsvp.whatsapp,
-    message: "أهلًا! أكيد هحضر فرح آدم وليلى، ألف مبروك!",
+    message: "أهلًا!\nأكيد هحضر فرح آدم وليلى\nألف مبروك!",
     deadline: "ياريت تأكدوا حضوركم قبل 1 فبراير 2027",
   },
   gallery: [

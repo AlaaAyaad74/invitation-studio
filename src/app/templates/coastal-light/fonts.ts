@@ -1,7 +1,6 @@
 import { Cormorant_Garamond, Italiana, Outfit, Pinyon_Script } from "next/font/google";
-import type { ReactNode } from "react";
 import { arabicFontStyle } from "@/app/fonts-ar";
-import { getLang } from "@/lib/i18n-server";
+import type { Lang } from "@/lib/i18n";
 
 const italiana = Italiana({
   variable: "--font-minimal-display",
@@ -31,20 +30,13 @@ const outfit = Outfit({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-export default async function CoastalLightLayout({ children }: { children: ReactNode }) {
-  const style = arabicFontStyle(await getLang(), {
+export const coastalFontClasses = `${italiana.variable} ${cormorant.variable} ${outfit.variable} ${pinyon.variable}`;
+
+export function coastalFontStyle(lang: Lang) {
+  return arabicFontStyle(lang, {
     "--font-minimal-display": ["caps", italiana],
     "--font-minimal-serif": ["serif", cormorant],
     "--font-minimal-script": ["script", pinyon],
     "--font-minimal-sans": ["sans", outfit],
   });
-
-  return (
-    <div
-      className={`${italiana.variable} ${cormorant.variable} ${outfit.variable} ${pinyon.variable} min-h-full`}
-      style={style}
-    >
-      {children}
-    </div>
-  );
 }

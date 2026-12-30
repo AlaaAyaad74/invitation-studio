@@ -1,5 +1,5 @@
 import "server-only";
-import { Redis } from "@upstash/redis";
+import { redis, redisConfigured } from "@/lib/redis";
 
 export const VISITOR_COOKIE = "vs_vid";
 export const REPORT_TIMEZONE = "Africa/Cairo";
@@ -10,20 +10,8 @@ type VisitTotals = {
   visitors: number;
 };
 
-function redis() {
-  const url =
-    process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-  const token =
-    process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  return new Redis({ url, token });
-}
-
 export function visitsConfigured() {
-  return Boolean(
-    (process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL) &&
-      (process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN),
-  );
+  return redisConfigured();
 }
 
 export function mailConfigured() {

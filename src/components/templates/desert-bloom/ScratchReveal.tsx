@@ -44,7 +44,8 @@ function archPath(
   const left = inset;
   const right = width - inset;
   const bottom = height - inset;
-  const radius = (right - left) / 2;
+  // A card measured before layout (0 wide) would give a negative radius, and arc() throws.
+  const radius = Math.max(0, (right - left) / 2);
   const foot = Math.max(FOOT_RADIUS - inset, 4);
   const cx = width / 2;
   const cy = inset + radius;

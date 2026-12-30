@@ -1,6 +1,17 @@
 import { calendarEvents as events } from "@/data/calendar-events";
 import { isCalendarIdExpired } from "@/data/custom-couples/couples";
 import { androidCalendarUrl, toIcs, type CalendarEvent } from "@/lib/calendar";
+import { invitationEvent } from "@/lib/invites/build";
+import { buildFromRequest, getInviteBySlug } from "@/lib/invites/requests";
+
+/** Static events first, then invitations approved in /admin ("invite-<slug>"). */
+async function findEvent(id: string): Promise<CalendarEvent | undefined> {
+  if (events[id]) return events[id];
+  if (!id.startsWith("invite-")) return undefined;
+  const invite = await getInviteBySlug(id.slice("invite-".length));
+  if (!invite) return undefined;
+  return invitationEvent(buildFromRequest(invite), invite.form.occasion);
+}
 
 function escapeHtml(value: string) {
   return value
