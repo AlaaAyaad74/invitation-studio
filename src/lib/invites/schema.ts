@@ -128,6 +128,43 @@ export const inviteFormSchema = z.object({
 export type InviteForm = z.infer<typeof inviteFormSchema>;
 export type InviteFormInput = z.input<typeof inviteFormSchema>;
 
+/** True when the text has letters outside the invitation's language. */
+function hasForeignLetters(value: string, lang: InviteForm["lang"]) {
+  const allowed = lang === "ar" ? /\p{Script=Arabic}/u : /\p{Script=Latin}/u;
+  // "ـ" and similar shared marks belong to no single script.
+  const shared = /[\p{Script=Common}\p{Script=Inherited}]/u;
+  return [...value].some((char) => /\p{L}/u.test(char) && !allowed.test(char) && !shared.test(char));
+}
+
+/** Text the customer writes that guests read on the invitation. */
+const INVITATION_TEXTS = [
+  "couple.first", "couple.second", "timeLabel",
+  "venue.name", "venue.city", "venue.address", "dressCode",
+  "intro", "tagline", "message", "rsvp.deadline",
+];
+
+/**
+ * Dotted paths of invitation text written in another language. Reads the raw
+ * input so these errors show alongside the schema's. Kept out of
+ * inviteFormSchema so older requests stay editable in admin.
+ */
+export function wrongLangPaths(input: unknown): string[] {
+  const at = (path: string) =>
+    path.split(".").reduce<unknown>((node, key) => (node as Record<string, unknown> | null | undefined)?.[key], input);
+  const lang = at("lang");
+  if (lang !== "ar" && lang !== "en") return [];
+  const program = at("program");
+  const rows = Array.isArray(program) ? program.slice(0, MAX_PROGRAM) : [];
+  const paths = [
+    ...INVITATION_TEXTS,
+    ...rows.flatMap((_, index) => ["time", "title", "detail"].map((key) => `program.${index}.${key}`)),
+  ];
+  return paths.filter((path) => {
+    const value = at(path);
+    return typeof value === "string" && hasForeignLetters(value, lang);
+  });
+}
+
 /** Page slug: lowercase Latin letters, digits, "-" and one "&". */
 export const slugSchema = z
   .string()

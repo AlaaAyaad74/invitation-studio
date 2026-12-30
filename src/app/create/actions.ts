@@ -1,7 +1,7 @@
 "use server";
 
 import type { z } from "zod";
-import { inviteFormSchema, type InviteForm } from "@/lib/invites/schema";
+import { inviteFormSchema, wrongLangPaths, type InviteForm } from "@/lib/invites/schema";
 import {
   createRequest,
   deleteDraft,
@@ -27,6 +27,7 @@ function valueAt(input: unknown, path: PropertyKey[]): unknown {
 /**
  * A language-free error code the form translates:
  * required | tooLong:<n> | tooShort:<n> | invalid | datePast | dateFar.
+ * validate() adds wrongLang:<invitation language>.
  */
 function issueCode(input: unknown, issue: z.core.$ZodIssue): string {
   const value = valueAt(input, issue.path);
@@ -37,11 +38,13 @@ function issueCode(input: unknown, issue: z.core.$ZodIssue): string {
   return "invalid";
 }
 
-function validate(input: unknown): { ok: true; form: InviteForm } | Failure {
+function validate(input: unknown, checkLang = false): { ok: true; form: InviteForm } | Failure {
   const parsed = inviteFormSchema.safeParse(input);
-  if (!parsed.success) {
+  const wrongLang = checkLang ? wrongLangPaths(input) : [];
+  if (!parsed.success || wrongLang.length) {
     const fields: Record<string, string> = {};
-    for (const issue of parsed.error.issues) {
+    for (const key of wrongLang) fields[key] = `wrongLang:${valueAt(input, ["lang"])}`;
+    for (const issue of parsed.error?.issues ?? []) {
       const key = issue.path.join(".");
       // The RSVP number copies contact.phone, which already reports the error.
       if (key === "rsvp.whatsapp") continue;
@@ -69,7 +72,8 @@ function withRsvpNumber(input: unknown): unknown {
 
 /** Saves the unsent form for an hour and returns its preview id. */
 export async function previewInvite(input: unknown): Promise<PreviewResult> {
-  const result = validate(withRsvpNumber(input));
+  // Language is checked here only, so a draft already being paid for still goes through.
+  const result = validate(withRsvpNumber(input), true);
   if (!result.ok) return result;
   if (!(await underLimit("preview"))) {
     return { ok: false, error: "Too many previews. Please try again later." };

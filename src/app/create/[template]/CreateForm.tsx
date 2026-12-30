@@ -21,6 +21,7 @@ const COPY = {
   en: {
     invitation: "Invitation",
     inviteLang: "Invitation language",
+    inviteLangHint: "Write the names and all invitation details in this language.",
     occasion: "Occasion",
     wedding: "Wedding",
     engagement: "Engagement",
@@ -80,6 +81,7 @@ const COPY = {
   ar: {
     invitation: "الدعوة",
     inviteLang: "لغة الدعوة",
+    inviteLangHint: "اكتب الأسماء وكل تفاصيل الدعوة بنفس اللغة دي.",
     occasion: "المناسبة",
     wedding: "فرح",
     engagement: "خطوبة",
@@ -224,6 +226,11 @@ function errorText(path: string, code: string, value: string, lang: Lang): strin
     case "tooShort":
       if (isPhone) return PHONE_HINT[lang];
       return ar ? `${name} قصير، اكتب ${n} حروف على الأقل.` : `${name[0].toUpperCase()}${name.slice(1)} is too short. Use at least ${n} characters.`;
+    case "wrongLang":
+      if (ar) return n === "ar" ? `اكتب ${name} بحروف عربي، لأن الدعوة عربي.` : `اكتب ${name} بحروف إنجليزي، لأن الدعوة إنجليزي.`;
+      return n === "ar"
+        ? `Write ${name} in Arabic letters, because the invitation is in Arabic.`
+        : `Write ${name} in English letters, because the invitation is in English.`;
     case "datePast":
       return ar ? "التاريخ ده عدى. اختار النهارده أو تاريخ جاي." : "That date has passed. Pick today or a future date.";
     case "dateFar":
@@ -307,7 +314,12 @@ export default function CreateForm({ template }: { template: InviteTemplate }) {
   function set(path: string, value: unknown) {
     // Editing a field clears its old error, and the program row's.
     setErrors((current) => {
-      const stale = Object.keys(current).filter((key) => key === path || key.startsWith(`${path}.`));
+      const stale = Object.keys(current).filter(
+        (key) =>
+          key === path ||
+          key.startsWith(`${path}.`) ||
+          (path === "lang" && current[key].startsWith("wrongLang")),
+      );
       if (!stale.length) return current;
       const next = { ...current };
       for (const key of stale) delete next[key];
@@ -484,6 +496,7 @@ export default function CreateForm({ template }: { template: InviteTemplate }) {
       <Section title={t.invitation}>
         <Choice
           label={t.inviteLang}
+          hint={t.inviteLangHint}
           value={form.lang}
           options={[
             ["ar", "العربية"],
@@ -778,11 +791,13 @@ function Grid({ children }: { children: ReactNode }) {
 
 function Choice({
   label,
+  hint,
   value,
   options,
   onChange,
 }: {
   label: string;
+  hint?: string;
   value: string;
   options: [string, string][];
   onChange: (value: string) => void;
@@ -806,6 +821,7 @@ function Choice({
           </button>
         ))}
       </div>
+      {hint ? <p className="mt-1.5 text-xs text-ink-muted/80">{hint}</p> : null}
     </div>
   );
 }
