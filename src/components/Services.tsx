@@ -9,7 +9,7 @@ const COPY = {
   en: {
     kicker: "Custom services",
     title: "Made for your names, your story, your day.",
-    lead: "Beyond templates, our studio designs invitation photos, films, couple logos, bespoke invitation sites, and day-of digital pieces that feel unmistakably yours.",
+    lead: "Beyond templates, our studio designs wedding invitation photos, films, couple logos, bespoke invitation sites, and day-of digital pieces that feel unmistakably yours.",
     logoTitle: "Couple logo studio",
     logoLead: "Start with a monogram, crest, or wordmark, then carry it through your invitation site, envelopes, and thank-you notes.",
     quote: "Request a custom quote",
@@ -18,7 +18,7 @@ const COPY = {
   ar: {
     kicker: "تصميم مخصوص",
     title: "معمولة مخصوص لأساميكم وقصتكم ويومكم.",
-    lead: "غير التصميمات الجاهزة، بنعمل صور وفيديوهات دعوات، ولوجوهات للعرسان، ومواقع دعوات مخصوصة، وكل التفاصيل الديجيتال ليوم الفرح بشكل يشبهكم بالظبط.",
+    lead: "غير التصميمات الجاهزة، بنعمل صور وفيديوهات دعوات أفراح، ولوجوهات للعرسان، ومواقع دعوات مخصوصة، وكل التفاصيل الديجيتال ليوم الفرح بشكل يشبهكم بالظبط.",
     logoTitle: "لوجو العرسان",
     logoLead: "ابدأوا بالحروف الأولى أو لوجو أو توقيع مميز، وإحنا نحطه في موقع الدعوة والظروف وكروت الشكر.",
     quote: "اعرف السعر",
@@ -31,7 +31,7 @@ export default async function Services() {
   const t = COPY[lang];
   const services = getServices(lang);
   return (
-    <section id="services" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
+    <section id="services" className="cv-auto relative overflow-hidden py-10 sm:py-14 lg:py-16">
       <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-rose/10 blur-3xl" />
       <div className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
 

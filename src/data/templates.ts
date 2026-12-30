@@ -71,6 +71,16 @@ export const templates: InvitationTemplate[] = [
     href: "/templates/moonlit-gate",
   },
   {
+    id: "lace-garden",
+    title: "Lace Garden",
+    style: "Lace",
+    description:
+      "A lace envelope opens onto a watercolour garden, and a heart holds the date.",
+    image: "/lace-garden/lace-garden-cover.webp",
+    comingSoon: false,
+    href: "/templates/lace-garden",
+  },
+  {
     id: "atelier-rose",
     title: "Atelier Rose",
     style: "Romantic",
@@ -172,6 +182,12 @@ const arabicTemplates: Record<
     title: "بوابة القمر",
     style: "سينمائي",
     description: "بوابة جنينة بتتفتح بالليل، طرحة بتترفع، وضيوفكم يطلقوا فانوس بأمنية.",
+  },
+  "lace-garden": {
+    title: "جنينة الدانتيل",
+    style: "دانتيل",
+    description: "ظرف دانتيل بيتفتح على جنينة مائية، وقلب بيحمل الميعاد.",
+    image: "/lace-garden/lace-garden-cover-ar-2.webp",
   },
   "atelier-rose": {
     title: "لمسة روز",

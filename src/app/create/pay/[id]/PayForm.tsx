@@ -102,13 +102,12 @@ type Props = {
   draftId: string;
   lang: Lang;
   price: string;
-  originalPrice: string;
   /** Customer's own WhatsApp number (digits, country code first) and email. */
   whatsapp: string;
   email: string;
 };
 
-export default function PayForm({ draftId, lang, price, originalPrice, whatsapp, email }: Props) {
+export default function PayForm({ draftId, lang, price, whatsapp, email }: Props) {
   const t = COPY[lang];
   const [method, setMethod] = useState<Method>("instapay");
   const [copied, setCopied] = useState(false);
@@ -171,7 +170,6 @@ export default function PayForm({ draftId, lang, price, originalPrice, whatsapp,
       <div className="flex items-center justify-between rounded-2xl border border-ink/10 bg-white/70 p-5">
         <span className="text-sm text-ink-muted">{t.amount}</span>
         <span className="flex items-baseline gap-2">
-          <s className="text-sm text-ink-muted">{originalPrice}</s>
           <span className="font-display text-3xl text-ink">{price}</span>
         </span>
       </div>

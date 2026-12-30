@@ -20,6 +20,21 @@ export type Review = {
 
 export const reviews: Review[] = [
   {
+    id: "ahmed-ehdaa",
+    couple: "Ahmed & Ehdaa",
+    coupleAr: "أحمد وإهداء",
+    quote: "جميلة جدًا ما شاء الله",
+    platform: "WhatsApp",
+    shots: [
+      {
+        src: "/reviews/review-ahmed-ehdaa.webp",
+        width: 1242,
+        height: 489,
+        alt: "Message from Ahmed & Ehdaa: «جميلة جدا ما شاء الله» and «شكرا جدا لحضرتك» with hearts.",
+      },
+    ],
+  },
+  {
     id: "omar-salma",
     couple: "Omar & Salma",
     coupleAr: "عمر وسلمى",

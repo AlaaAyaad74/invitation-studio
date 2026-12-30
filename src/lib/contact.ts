@@ -59,21 +59,6 @@ export const prices = {
   custom: 400,
 } as const satisfies Record<OrderKind | "custom", number>;
 
-/**
- * Site-wide sale: every price shows the list price struck through and the
- * discounted price beside it. Each visitor gets a 3-day 12-hour countdown, started on
- * their first visit and restarted once it runs out (see OfferModal).
- */
-export const offer = {
-  percent: 50,
-  durationMs: (3 * 24 + 12) * 60 * 60 * 1000, // 3 days 12 hours
-} as const;
-
-/** Price after the sale discount, in EGP. */
-export function salePrice(item: keyof typeof prices) {
-  return Math.round((prices[item] * (100 - offer.percent)) / 100);
-}
-
 /** Labels for the contact, order and price UI, per language. */
 export const contactCopy = {
   en: {
@@ -92,8 +77,6 @@ export const contactCopy = {
     price: "Price",
     customFrom: "Custom designs from",
     currency: "EGP",
-    was: "Was",
-    now: "now",
   },
   ar: {
     contactLabel: "كلمونا على إنستجرام",
@@ -111,8 +94,6 @@ export const contactCopy = {
     price: "السعر",
     customFrom: "التصميم المخصوص يبدأ من",
     currency: "جنيه",
-    was: "بدل",
-    now: "دلوقتي",
   },
 } as const satisfies Record<Lang, { orderLabels: Record<OrderKind, string> } & Record<string, unknown>>;
 
@@ -144,19 +125,12 @@ export function orderMessage(kind: OrderKind, name: string, url: string, lang: L
 }
 
 /** Starting price, shown as one line (no pricing table). */
-export const startingPriceAmount = String(salePrice("photo"));
-/** Starting price before the sale, shown struck through. */
-export const startingPriceWas = String(prices.photo);
+export const startingPriceAmount = String(prices.photo);
 export const startingPriceCurrency = "EGP";
 export const startingPrice = `Prices start from ${startingPriceAmount} ${startingPriceCurrency}`;
 
-/** "150 EGP" / "150 جنيه": one item's price after the sale discount. */
+/** "300 EGP" / "300 جنيه": one item's price. */
 export function formatPrice(item: keyof typeof prices, lang: Lang) {
-  return `${salePrice(item)} ${contactCopy[lang].currency}`;
-}
-
-/** "300 EGP" / "300 جنيه": one item's list price, shown struck through. */
-export function formatOriginalPrice(item: keyof typeof prices, lang: Lang) {
   return `${prices[item]} ${contactCopy[lang].currency}`;
 }
 

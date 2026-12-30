@@ -13,3 +13,11 @@
   opacity: 1;
   transform: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .revealScope :global(.reveal) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

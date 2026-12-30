@@ -20,7 +20,7 @@ export default async function Features() {
   const t = COPY[lang];
   const features = getFeatures(lang);
   return (
-    <section id="features" className="relative py-10 sm:py-14 lg:py-16">
+    <section id="features" className="cv-auto relative py-10 sm:py-14 lg:py-16">
       <div className="absolute inset-0 bg-sage-deep" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,color-mix(in_srgb,var(--gold)_28%,transparent),transparent_45%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,color-mix(in_srgb,var(--rose)_18%,transparent),transparent_40%)]" />

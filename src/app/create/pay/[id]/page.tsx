@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { formatOriginalPrice, formatPrice } from "@/lib/contact";
+import { formatPrice } from "@/lib/contact";
 import { getLang } from "@/lib/i18n-server";
 import { getDraft, keepDraft } from "@/lib/invites/requests";
 import { coupleTitle } from "@/lib/invites/schema";
@@ -56,7 +56,6 @@ export default async function PayPage({ params }: PageProps) {
                 draftId={id}
                 lang={lang}
                 price={formatPrice("template", lang)}
-                originalPrice={formatOriginalPrice("template", lang)}
                 whatsapp={form.contact.phone}
                 email={form.contact.email}
               />

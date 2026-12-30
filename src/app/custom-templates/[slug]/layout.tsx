@@ -6,7 +6,7 @@ import {
 import { getCouple } from "@/data/custom-couples/couples";
 import { dirOf } from "@/lib/i18n";
 import { floralToileFontClasses, floralToileFontStyle } from "./floral-toile-fonts";
-import { laceGardenFontClasses, laceGardenFontStyle } from "./lace-garden-fonts";
+import { laceGardenFontClasses, laceGardenFontStyle } from "@/app/templates/lace-garden/fonts";
 
 /**
  * Custom couple invitations use the couple's own language and their design's

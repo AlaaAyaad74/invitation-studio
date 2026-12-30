@@ -41,7 +41,7 @@ export default async function FAQ() {
   };
 
   return (
-    <section id="faq" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
+    <section id="faq" className="cv-auto relative overflow-hidden py-10 sm:py-14 lg:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

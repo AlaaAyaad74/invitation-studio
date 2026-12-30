@@ -1,4 +1,5 @@
 import { Amiri, Cinzel, Cormorant_Garamond, Great_Vibes } from "next/font/google";
+import { alexBrush } from "@/app/fonts-alex";
 import { arabicFontStyle } from "@/app/fonts-ar";
 import type { Lang } from "@/lib/i18n";
 
@@ -34,7 +35,7 @@ const amiri = Amiri({
   adjustFontFallback: false,
 });
 
-export const heritageFontClasses = `${cinzel.variable} ${cormorant.variable} ${script.variable} ${amiri.variable}`;
+export const heritageFontClasses = `${cinzel.variable} ${cormorant.variable} ${script.variable} ${amiri.variable} ${alexBrush.variable}`;
 
 export function heritageFontStyle(lang: Lang) {
   return arabicFontStyle(lang, {

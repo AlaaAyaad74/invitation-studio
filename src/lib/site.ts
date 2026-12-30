@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Invitation Studio",
   tagline: "Invitation websites that feel like the day itself.",
   description:
-    "Browse wedding invitation website templates, invitation photos and videos, then make them yours, or commission custom couple logos and bespoke invitation sites.",
+    "Wedding invitation websites, photos, and films designed for your day. Browse samples, or commission a couple logo, a bespoke site, and day-of pieces.",
   email: "hello@vowcraft.studio",
   instagram: "invitation.studio0",
   instagramUrl: "https://www.instagram.com/invitation.studio0",

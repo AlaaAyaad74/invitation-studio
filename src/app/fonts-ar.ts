@@ -16,17 +16,20 @@ import type { Lang } from "@/lib/i18n";
 const arSans = Tajawal({
   variable: "--font-ar-sans",
   subsets: ["arabic"],
-  weight: ["300", "400", "500", "700"],
+  // Regular + bold only; the browser synthesizes light/medium from these.
+  weight: ["400", "700"],
   display: "swap",
   adjustFontFallback: false,
+  preload: false,
 });
 
 const arSerif = Almarai({
   variable: "--font-ar-serif",
   subsets: ["arabic"],
-  weight: ["300", "400", "700"],
+  weight: ["400", "700"],
   display: "swap",
   adjustFontFallback: false,
+  preload: false,
 });
 
 const arScript = Aref_Ruqaa({
@@ -35,6 +38,7 @@ const arScript = Aref_Ruqaa({
   weight: ["400", "700"],
   display: "swap",
   adjustFontFallback: false,
+  preload: false,
 });
 
 const arCaps = Reem_Kufi({
@@ -42,6 +46,7 @@ const arCaps = Reem_Kufi({
   subsets: ["arabic"],
   display: "swap",
   adjustFontFallback: false,
+  preload: false,
 });
 
 const arabic = {

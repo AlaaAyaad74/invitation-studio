@@ -3,7 +3,7 @@ import { LuCalendarCheck, LuClock3, LuStar } from "react-icons/lu";
 import { IoCashOutline } from "react-icons/io5";
 import StarIcon from "@/components/icons/StarIcon";
 import Reveal from "@/components/Reveal";
-import { contactCopy, startingPriceAmount, startingPriceWas } from "@/lib/contact";
+import { contactCopy, startingPriceAmount } from "@/lib/contact";
 import { getLang } from "@/lib/i18n-server";
 import type { Lang } from "@/lib/i18n";
 
@@ -13,8 +13,6 @@ type TrustItem = {
   value: string;
   /** Small unit beside the value (e.g. currency). */
   unit?: string;
-  /** Old value, struck through before the value (sale prices). */
-  was?: string;
   caption: string;
   /** Show a row of five stars under the value. */
   stars?: boolean;
@@ -49,7 +47,6 @@ function itemsFor(lang: Lang): TrustItem[] {
     {
       icon: IoCashOutline,
       value: startingPriceAmount,
-      was: startingPriceWas,
       unit: contactCopy[lang].currency,
       caption: t.price,
     },
@@ -152,7 +149,7 @@ export default async function TrustStrip() {
               aria-hidden
               className="pointer-events-none absolute top-1/2 left-1/2 z-10 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-gold md:hidden"
             />
-            {items.map(({ icon: Icon, value, was, unit, caption, stars }, index) => (
+            {items.map(({ icon: Icon, value, unit, caption, stars }, index) => (
               <li
                 key={caption}
                 className={`group flex flex-col items-center border-gold/20 px-2 pt-4 pb-4 text-center transition-colors duration-500 hover:bg-ivory/60 sm:pt-5 sm:pb-6 ${cellBorders[index]}`}
@@ -168,12 +165,6 @@ export default async function TrustStrip() {
                 </span>
 
                 <span className="mt-2.5 flex items-baseline gap-1.5 font-display text-[2rem] leading-none font-medium text-ink [font-variant-numeric:lining-nums] sm:text-[2.6rem]">
-                  {was ? (
-                    <s className="text-[0.4em] text-ink-muted decoration-rose/80 decoration-2">
-                      <span className="sr-only">{contactCopy[lang].was} </span>
-                      {was}
-                    </s>
-                  ) : null}
                   <Figure value={value} />
                   {unit ? (
                     <span className="font-display text-[0.8rem] tracking-[0.2em] text-gold uppercase sm:text-sm">

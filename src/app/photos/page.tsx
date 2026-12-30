@@ -35,6 +35,7 @@ export default async function PhotosPage() {
   const t = COPY[await getLang()];
   return (
     <GalleryPage
+      path="/photos"
       eyebrow={t.kicker}
       title={t.title}
       intro={t.lead}

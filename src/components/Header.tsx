@@ -121,7 +121,9 @@ export default function Header() {
               alt={t.logo}
               width={96}
               height={96}
-              preload
+              // On the home page the hero poster is LCP — do not preload the logo ahead of it.
+              preload={!isHome}
+              fetchPriority={isHome ? "low" : "high"}
               className={`block w-auto [transition:height_450ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms] motion-reduce:[transition-property:height]! ${
                 compact ? "h-12 sm:h-14" : "h-20 sm:h-24"
               }`}

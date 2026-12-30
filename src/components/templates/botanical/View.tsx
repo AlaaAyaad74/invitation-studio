@@ -1,4 +1,5 @@
 import { preload } from "react-dom";
+import { alexBrush } from "@/app/fonts-alex";
 import type { GuestBranding } from "@/components/templates/StudioCredit";
 import TemplateShell from "@/components/templates/TemplateShell";
 import ViewFrame from "@/components/templates/ViewFrame";
@@ -16,7 +17,7 @@ export default function BotanicalView({
   const lang = data.lang ?? "en";
 
   return (
-    <ViewFrame lang={lang} className="">
+    <ViewFrame lang={lang} className={alexBrush.variable}>
       <TemplateShell
         coverSrc="/templates/botanical.webp"
         coverAlt={lang === "ar" ? "تصميم دعوة بحيرة البجع" : "Botanical invitation template"}
